@@ -98,6 +98,14 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - It prints `closed caught: X/N` (N = the `label=closed` picks, 9 as of 6 Dec) and `open marked closed: Y`, and exits 0 only when every `label=closed` pick is closed and no `label=open` pick is closed (tested on a fake check)
   - Not in this feature: seeding other jobs
 
+- [x] **LinkedIn job card without an Apply button**: the Thermo Fisher pick's guest page has the job card but neither `closed-job` nor `apply-link`, so the audit missed it and Haiku called it a login wall
+  - Touches: `stale_check/sources.py`, `tests/test_sources.py`, `tests/fixtures/linkedin_no_apply.*`, `docs/ARCHITECTURE.md`
+  - Builds on: Blocked and generic rules plus LinkedIn
+  - Done when:
+    - The saved Thermo Fisher guest page → closed "no apply button on the job card" (0.7)
+    - A LinkedIn page without the job card (`top-card-layout__title`) stays undecided, so an empty or half-loaded page is never closed
+  - Not in this feature: other LinkedIn page types
+
 **Gate:** `uv run poe check` passes and `uv run python -m scripts.audit` exits 0. Needs the audit picks file confirmed by Sarthak.
 
 ## Phase 2: Score and evidence

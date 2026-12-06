@@ -100,6 +100,11 @@ def test_linkedin_open_page_is_open() -> None:
     assert verdict.confidence == 0.9
 
 
+def test_linkedin_job_card_without_apply_button_is_closed() -> None:
+    verdict = page_verdict("linkedin", load_fixture("linkedin_no_apply"))
+    assert verdict == Verdict("closed", "no apply button on the job card", 0.7)
+
+
 def test_linkedin_404_is_closed_deleted() -> None:
     verdict = page_verdict("linkedin", load_fixture("linkedin_deleted"))
     assert verdict == Verdict("closed", "deleted", 0.9)

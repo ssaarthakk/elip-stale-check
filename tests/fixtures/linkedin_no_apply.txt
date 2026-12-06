@@ -1,0 +1,118 @@
+IT Intern
+Thermo Fisher Scientific Bengaluru East, Karnataka, India
+1 week ago
+Over 200 applicants
+  
+
+See who Thermo Fisher Scientific has hired for this role
+
+Report this job
+Work Schedule
+
+Standard (Mon-Fri)
+
+Environmental Conditions
+
+Office
+
+As part of the Thermo Fisher Scientific team, you’ll discover meaningful work that makes a positive impact on a global scale. Join our colleagues in bringing our Mission to life every single day to enable our customers to make the world healthier, cleaner and safer. We provide our global teams with the resources needed to achieve individual career goals while helping to take science a step beyond by developing solutions for some of the world’s toughest challenges, like protecting the environment, making sure our food is safe or helping find cures for cancer.
+
+Description
+
+We are seeking highly motivated and curious AI engineers – college hires – to join our engineering team and contribute to the development of next-generation AI-powered scientific and business applications.
+
+In this role, you will have the opportunity to learn, design, develop, and test generative AI and agentic AI applications, intelligent workflows, and solutions powered by large language models (LLMs). You will work alongside experienced engineers, architects, scientists, and product teams to solve real-world problems using modern AI technologies.
+
+You will contribute across the AI application lifecycle, including prompt engineering, Retrieval-Augmented Generation (RAG), AI agents, model evaluation, application development, testing, deployment, and continuous improvement.
+
+This role is ideal for recent graduates who have a strong foundation in software engineering and artificial intelligence and are passionate about applying AI technologies to meaningful scientific and business problems.
+
+Responsibilities
+
+
+Develop and enhance AI-powered applications using Python and modern AI frameworks.
+Build generative AI applications using large language models such as OpenAI, Claude, Gemini, Llama, Mistral, or equivalent models.
+Contribute to the development of agentic AI applications and intelligent workflows.
+Learn and apply frameworks such as Lang Chain and Lang Graph for developing LLM-based applications and AI agents.
+Develop AI agents capable of interacting with tools, APIs, databases, and enterprise applications.
+Build and experiment with Retrieval-Augmented Generation (RAG) solutions using enterprise and scientific data.
+Work with vector databases and search technologies such as ChromaDB, FAISS, Pinecone, Azure AI Search, or equivalent technologies.
+Explore local LLM deployment and inference using technologies such as Ollama.
+Design and optimize prompts for reliable, accurate, and context-aware AI responses.
+Participate in model and prompt evaluation to measure AI solution quality, accuracy, relevance, and reliability.
+Implement input/output validation, AI guardrails, content filtering, and responsible AI practices.
+Integrate AI applications with REST APIs, databases, microservices, and other enterprise systems.
+Develop unit tests and participate in debugging, code reviews, and application troubleshooting.
+Follow modern software engineering practices including version control, CI/CD, documentation, and Agile development.
+Collaborate with cross-functional teams to understand requirements and translate business and scientific problems into technical solutions.
+Stay current with rapidly evolving Generative AI, LLM, Agentic AI, and software engineering technologies.
+
+
+Requirements
+
+
+Bachelor's or Master's degree in Computer Science, Artificial Intelligence, Data Science, Software Engineering, Information Technology, or a related technical field.
+Strong programming fundamentals, preferably with Python.
+Good understanding of data structures, algorithms, object-orientated programming, and software engineering concepts.
+Foundational understanding of artificial intelligence, machine learning, generative AI, and Large Language Models.
+Academic projects, internships, hackathons, research projects, or personal projects involving AI, Machine Learning, Generative AI, or software application development.
+Familiarity with prompting and interacting with LLMs such as OpenAI, Claude, Gemini, Llama, Mistral, or equivalent models.
+Basic understanding of Retrieval-Augmented Generation (RAG) concepts.
+Exposure to AI application frameworks such as LangChain, LangGraph, LlamaIndex, or similar frameworks is preferred.
+Understanding of AI agents, tool calling, function calling, or autonomous workflows is a plus.
+Familiarity with vector embeddings and vector databases such as ChromaDB, FAISS, Pinecone, or Azure AI Search is a plus.
+Exposure to local LLM technologies such as Ollama is a plus.
+Basic understanding of REST APIs, databases, and client-server application development.
+Familiarity with Git and modern software development practices.
+Understanding of software testing, debugging, and problem-solving techniques.
+Awareness of responsible AI concepts such as AI safety, privacy, security, guardrails, and output validation.
+Strong analytical thinking and willingness to learn new technologies.
+Good written and verbal communication skills.
+Ability to work effectively in a collaborative and Agile development environment.
+
+
+Preferred Qualifications
+
+
+Internship, academic, research, or project experience developing Generative AI or LLM-based applications.
+Projects demonstrating the use of LangChain, LangGraph, RAG, AI agents, or multi-agent workflows.
+Experience building applications that integrate LLMs with APIs, databases, documents, or external tools.
+Familiarity with cloud platforms such as Azure, AWS, or Google Cloud.
+Exposure to Docker, containers, microservices, CI/CD pipelines, or DevOps practices.
+Participation in AI/ML hackathons, open-source projects, technical competitions, research publications, or relevant certifications.
+Experience developing and deploying a working AI application as part of an academic or personal project.
+
+
+Education / Experience
+
+
+Bachelor's or Master's degree in Computer Science, Artificial Intelligence, Data Science, Software Engineering, Information Technology, or a related field.
+0–2 years of relevant experience.
+Fresh graduates with strong academic, internship, research, hackathon, or project experience are encouraged to apply.
+Demonstrated interest in Generative AI, Large Language Models, Agentic AI, and modern software engineering.
+Experience through coursework, internships, academic projects, research, or personal projects will be considered relevant.
+
+
+What Will Help You Succeed
+
+
+Curiosity and enthusiasm for solving problems using emerging AI technologies.
+Strong software engineering fundamentals and a willingness to write high-quality, maintainable code.
+Ability to quickly learn new frameworks, models, and development tools.
+A practical, experimentation-driven approach to evaluating AI solutions.
+Strong teamwork and communication skills.
+Passion for applying technology to scientific and business challenges that support Thermo Fisher Scientific’s Mission of enabling our customers to make the world healthier, cleaner and safer.
+
+
+Show more Show less
+Seniority level
+Not Applicable
+Employment type
+Full-time
+Industries
+Pharmaceutical Manufacturing and Biotechnology Research
+  
+
+Referrals increase your chances of interviewing at Thermo Fisher Scientific by 2x
+
+See who you know

@@ -134,6 +134,8 @@ def linkedin_verdict(page: Page) -> Verdict | None:
         return Verdict("closed", "no longer accepting applications", SOURCE_CONFIDENCE)
     if "apply-link" in page.html:
         return Verdict("open", "apply button on the page", SOURCE_CONFIDENCE)
+    if "top-card-layout__title" in page.html:
+        return Verdict("closed", "no apply button on the job card", GENERIC_CONFIDENCE)
     return None
 
 
