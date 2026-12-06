@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.env*
+!.env.example
+*playbook*.md
+CLAUDE.local.md
+.claude/settings.local.json
+/PLAN.md
+.DS_Store
+Thumbs.db
