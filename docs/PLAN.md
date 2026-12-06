@@ -110,7 +110,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
 
 ## Phase 2: Score and evidence
 
-- [ ] **Staleness score**: `stale_score` and `needs_check` in `score.py`, and `fresh_or_check` in `check.py`
+- [x] **Staleness score**: `stale_score` and `needs_check` in `score.py`, and `fresh_or_check` in `check.py`
   - Touches: `stale_check/score.py`, `stale_check/check.py`, `tests/test_score.py`, `tests/test_check.py`
   - Builds on: Pipeline
   - Done when:
@@ -120,7 +120,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - `fresh_or_check` returns the saved result without calling `check` when `needs_check` is false, and calls `check` when it is true or the job was never checked
   - Not in this feature: fitting rates from data
 
-- [ ] **Seed jobs**: `scripts/seed.py` collects about 100 real jobs into `jobs`
+- [x] **Seed jobs**: `scripts/seed.py` collects about 100 real jobs into `jobs`
   - Touches: `scripts/seed.py`, `tests/test_seed.py`, `tests/fixtures/seed_*`
   - Builds on: Pipeline (for `connect` and `identify`)
   - Done when:
@@ -131,13 +131,13 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - Running it twice adds no duplicate rows (url is the primary key)
   - Not in this feature: Internshala, foundit or Wellfound listings
 
-- [ ] **Check all**: `python -m stale_check.check --all` runs `fresh_or_check` on every job in `jobs` and prints progress
+- [x] **Check all**: `python -m stale_check.check --all` runs `fresh_or_check` on every job in `jobs` and prints progress
   - Touches: `stale_check/check.py`, `tests/test_check.py`
   - Builds on: Staleness score, Seed jobs
   - Done when: with 3 jobs, one checked an hour ago, it checks only the other 2 (fake `check`) and prints `2 checked, 1 fresh`
   - Not in this feature: labels
 
-- [ ] **Labels and eval** (labels need a person): `scripts/eval.py`
+- [x] **Labels and eval** (labels need a person): `scripts/eval.py`
   - Touches: `scripts/eval.py`, `tests/test_eval.py`, `data/labels.csv`, `data/eval.json`
   - Builds on: Check all
   - Done when:

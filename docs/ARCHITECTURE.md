@@ -16,7 +16,7 @@ stale_check/
   sources.py   identify(url); api_verdict(); page_verdict(); closed phrases
   vision.py    ask(page, client) -> Verdict + token usage (Claude Haiku)
   score.py     stale_score(); needs_check()
-  check.py     check(); fresh_or_check(); SQLite helpers; CLI
+  check.py     check(); fresh_or_check(); check_all(); SQLite helpers; CLI
   app.py       FastAPI: /search, /stats, /check, /jobs/status, static files
 web/index.html one page, no framework, no build step
 scripts/audit.py, scripts/seed.py, scripts/eval.py
@@ -37,7 +37,7 @@ url -> identify(url) -> source, job_id
     -> Result saved to the checks table
 ```
 
-The staleness score sits in front of this. `fresh_or_check(url)` returns the latest saved result when `needs_check(stale_score(...))` is false, and runs a new check otherwise. A job that was never checked always gets checked.
+The staleness score sits in front of this. `fresh_or_check(url)` returns the latest saved result when `needs_check(stale_score(...))` is false, and runs a new check otherwise. A job that was never checked always gets checked. `python -m stale_check.check --all` runs this decision over every row in `jobs`, prints one line per job and ends with `N checked, M fresh`.
 
 Step records: `api` appears only when the source has an API rule and it answered. `page` always appears: its outcome is the page verdict, `undecided` when no rule matched, or `skipped` ("screenshot only") when the API had decided. `vision` appears only when steps 1 and 2 gave no verdict: its outcome is the answer, or `skipped` when `allow_vision` is false (the result is then unknown "undecided, vision skipped" with `step="page"`, so it does not count against the daily vision budget). An API verdict of any status, `unknown` included, decides; the page is then loaded for the screenshot only. `BlockedURL` from `browser.load` propagates and saves nothing.
 
@@ -155,6 +155,8 @@ stale_score = 1 - exp(-rate * hours_since_check)
 needs_check = stale_score > 0.1
 ```
 
+`stale_score(source, hours_since_check, posting_age_days, applicants)` takes `None` for an unknown age or applicant count, which adds no factor. `fresh_or_check(url, db, client, allow_vision)` reads `posted_at` and `applicants` from the job's `jobs` row, if there is one, and the age of the latest check from `checks`.
+
 `RATE_PER_HOUR = {"linkedin": 0.02, "internshala": 0.02}`, every other source 0.01 (default). So LinkedIn and Internshala are rechecked after about 5 hours and other sources after about 10.5 hours.
 
 ### SQLite (`data/jobs.db`)
@@ -172,6 +174,33 @@ CREATE TABLE IF NOT EXISTS checks (
 ```
 
 `check.py` owns the helpers: `connect(path=Path("data/jobs.db"))` (creates the tables), `save(db, result)`, `latest(db, url) -> Result | None`.
+
+### Seeding (`scripts/seed.py`)
+
+`python -m scripts.seed` fills `jobs` with about 105 real listings through one `httpx.Client` (`browser.USER_AGENT`, 15 s timeout). Every request waits on `browser.throttle`, and a non-2xx answer raises. A listing of another shape raises `ValueError`. `save` upserts by url and never touches `elip_pick` or `label`; `source` comes from `identify`. Verified on Dec 6, 2026.
+
+| Source | Request | Fields |
+|---|---|---|
+| LinkedIn | `GET https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=<kw>&location=India&start=0` returns HTML with 10 `<li>` cards per `start`, one request per keyword (software engineer intern, react native, python developer, full stack developer) | url `https://www.linkedin.com/jobs/view/<id>` with `<id>` from `urn:li:jobPosting:<id>`; title `base-search-card__title`; company `base-search-card__subtitle`; location `job-search-card__location`; `posted_at` is the `<time datetime>` date (no time of day) |
+| Unstop | `GET https://unstop.com/api/public/opportunity/search-result?opportunity=jobs&per_page=15&page=<n>` for pages 1 and 400 (page 400 holds jobs about two months old that still say `LIVE`) | `data.data[]`: url `seo_url`; `title`; company `organisation.name`; location the `locations[].city` values joined, else `region`; `posted_at` from `approved_date` (`2026-12-06 17:10:12 GMT+0530`), stored as UTC; `applicants` is `registerCount` |
+| Instahyre | `GET https://www.instahyre.com/api/v1/job_search?job_type=0&company_size=0` returns 35 jobs and ignores `limit` | `objects[]`: url `public_url`; `title`; company `employer.company_name`; `locations`. No posted date and no applicant count, so both stay empty |
+
+### Labels and eval (`scripts/eval.py`)
+
+Eval covers only seeded jobs (`elip_pick = 0`) that have a check and a label. The Elip picks are reported apart (`picks`, `picks_closed` in `/stats`), so hand-picked closed jobs don't inflate the stale share. Each job counts once, with its latest check.
+
+- `python -m scripts.eval --export` writes `data/labels.csv` with `url,title,company,screenshot,label` for every seeded job that has a check. `label` is empty and the checker's verdict is never written, so the labels stay unbiased. It refuses to overwrite an existing file, so hand-filled labels are never lost: move the old file first.
+- Sarthak fills `label` with `open` or `closed` from the screenshot and the live page. Blank means skip and leaves the job's label as it is. Any other label, or a url not in `jobs`, raises `ValueError`.
+- `python -m scripts.eval` imports the labels into `jobs.label`, prints the confusion matrix and the numbers below, and writes them to `data/eval.json`. With no labelled job it raises `ValueError`.
+
+```json
+{"labelled": 80,
+ "confusion": {"open": {"open": 0, "closed": 0, "unknown": 0}, "closed": {"open": 0, "closed": 0, "unknown": 0}},
+ "false_closed_rate": 0.0, "unknown_rate": 0.0, "stale_share": 0.0,
+ "mean_check_ms": 0.0, "cost_per_1000_checks_usd": 0.0}
+```
+
+`false_closed_rate` is closed verdicts among jobs labelled open. `unknown_rate` is unknown verdicts among all labelled jobs. `stale_share` is jobs labelled closed among all labelled jobs. Cost per 1000 is the mean `cost_usd` of the checks times 1000. A rate whose group is empty is 0.0.
 
 ### HTTP API (`app.py`)
 
