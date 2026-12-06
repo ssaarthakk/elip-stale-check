@@ -1,0 +1,594 @@
+{
+ "data": {
+  "data": [
+   {
+    "id": 1846086,
+    "public_url": "jobs/customer-support-executive-girnar-group-1846086",
+    "title": "Customer Support Executive",
+    "organization_id": 1285447,
+    "type": "jobs",
+    "subtype": "jobs",
+    "regn_open": 1,
+    "updated_at": "2026-12-06T19:21:10+05:30",
+    "region": "online",
+    "visibility": "public",
+    "details": "<p><strong>Girnar Group is hiring for Customer Support Executive</strong></p>\n<p><strong>About the Company</strong></p>\n<p>Girnar Group is seeking a Customer Support Executive to help customers receive timely, clear and considerate assistance. In this customer support role, you will represent the organization in customer interactions, understand each concern, and guide people toward accurate resolutions while maintaining a professional and helpful manner.</p>\n<p><strong>Responsibilities</strong></p>\n<ul>\n<li>Respond to customer questions and concerns through the assigned support channels.</li>\n<li>Understand customer needs, communicate available information clearly, and resolve issues or route them to the appropriate team.</li>\n<li>Keep accurate records of interactions, follow-ups and outcomes.</li>\n<li>Maintain a courteous tone, meet service expectations, and share recurring customer feedback with relevant colleagues.</li>\n</ul>\n<p><strong>Requirements</strong></p>\n<ul>\n<li>Open to freshers as well as candidates with 2 years of experience.</li>\n<li>Strong English communication skills are important; compensation within the stated range will be based on communication ability.</li>\n<li>Demonstrate patience, active listening, a customer-focused approach and clear verbal communication.</li>\n<li>Be dependable, organized and comfortable handling customer queries in a professional setting.</li>\n</ul>",
+    "short_id": "cobFlrw",
+    "source": "ai_listing",
+    "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b1549781f5ef_organisation_image-7Jvbxt1x2h841824671xFavh5enHY.png",
+    "organisation": {
+     "id": 1285447,
+     "name": "Girnar Group",
+     "public_url": "c/girnar-group-1285447",
+     "logoUrl": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-7Jvbxt1x2h841824671xFavh5enHY.png",
+     "logoUrl2": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-7Jvbxt1x2h841824671xFavh5enHY.png",
+     "show_evaluator_login_link": false,
+     "official_email_domains": null,
+     "tier": null
+    },
+    "seo_url": "https://unstop.com/jobs/customer-support-executive-girnar-group-1846086",
+    "status": "LIVE",
+    "tags": [],
+    "thumb": null,
+    "isPaid": false,
+    "festival": null,
+    "prizes": [],
+    "address_with_country_logo": {
+     "address": "",
+     "city": "",
+     "state": "",
+     "country": ""
+    },
+    "short_url": "https://unstop.com/o/cobFlrw",
+    "workfunction": [
+     {
+      "id": 1969,
+      "name": "Customer Support",
+      "description": "",
+      "created_at": "2026-02-06T23:31:46+05:30",
+      "updated_at": "2026-02-06T23:31:46+05:30",
+      "work_function_name": null,
+      "batch_id": 11,
+      "pivot": {
+       "entity_id": 1846086,
+       "subject_id": 1969,
+       "id": 7129228,
+       "ai_generated": true
+      }
+     }
+    ],
+    "assignedTag": {
+     "tag": null
+    },
+    "opportunity_config": {
+     "id": 1549242,
+     "opportunity_id": 1846086,
+     "banner_config": "{\"color\":\"color-bg3\",\"text\":\"Customer Support Executive\",\"type\":5,\"banner_data\":[1]}",
+     "show_registrations_count": 0,
+     "show_impressions": 1,
+     "show_team_size": 1,
+     "show_region": 1
+    },
+    "payment_services": [],
+    "filters": [
+     {
+      "id": 421,
+      "name": "Experienced Professionals",
+      "type": "eligible",
+      "subtype": null,
+      "file_name": "corporate",
+      "domain_id": 0,
+      "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/corporate.svg"
+     },
+     {
+      "id": 679,
+      "name": "Fresher",
+      "type": "eligible",
+      "subtype": null,
+      "file_name": "fresher",
+      "domain_id": 0,
+      "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/fresher.svg"
+     }
+    ],
+    "required_skills": [
+     {
+      "id": 645906,
+      "skill": "Customer Service",
+      "skill_name": "Customer Service",
+      "pivot": {
+       "entity_id": 1846086,
+       "subject_id": 645906,
+       "id": 7129223,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 645802,
+      "skill": "Communication Skills",
+      "skill_name": "Communication Skills",
+      "pivot": {
+       "entity_id": 1846086,
+       "subject_id": 645802,
+       "id": 7129224,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 643144,
+      "skill": "Active Listening",
+      "skill_name": "Active Listening",
+      "pivot": {
+       "entity_id": 1846086,
+       "subject_id": 643144,
+       "id": 7129225,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 645898,
+      "skill": "Customer Handling",
+      "skill_name": "Customer Handling",
+      "pivot": {
+       "entity_id": 1846086,
+       "subject_id": 645898,
+       "id": 7129226,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 1373,
+      "skill": "Problem Solving",
+      "skill_name": "Problem Solving",
+      "pivot": {
+       "entity_id": 1846086,
+       "subject_id": 1373,
+       "id": 7129227,
+       "ai_generated": true
+      }
+     }
+    ],
+    "locations": [
+     {
+      "id": 1943906,
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "country": "India",
+      "addressable_id": 1846086,
+      "addressable_type": "App\\Model\\Opportunity"
+     }
+    ],
+    "jobDetail": {
+     "entity_id": 1846086,
+     "max_salary": 312000,
+     "currency": "fa-rupee",
+     "locations": [
+      "Jaipur"
+     ],
+     "type": "in_office",
+     "min_salary": 300000,
+     "show_salary": 1,
+     "min_experience": null,
+     "max_experience": null,
+     "timing": "full_time",
+     "paid_unpaid": "paid",
+     "pay_in": "annually",
+     "not_disclosed": false
+    },
+    "end_date": "2026-12-20T00:00:00+05:30",
+    "approved_date": "2026-12-06 17:10:12 GMT+0530",
+    "viewsCount": 9093,
+    "registerCount": 12,
+    "regnRequirements": {
+     "opportunity_id": 1846086,
+     "start_regn_dt": "2026-12-06T00:00:00+05:30",
+     "end_regn_dt": "2026-12-20T00:00:00+05:30",
+     "show_deadline": 1,
+     "min_team_size": 1,
+     "max_team_size": 1,
+     "work_location_type": "city",
+     "eligibility": "{\"sector\":[\"fresher\",\"corporates\"],\"experience\":[\"2 years\"],\"fresherPassoutYearsSelected\":[\"all\"],\"studentPassoutYearsSelected\":[\"all\"],\"fresherEligibility\":null,\"professionalEligibility\":null}",
+     "reg_status": "STARTED",
+     "remainingDaysArray": {
+      "durations": 13,
+      "text": " days left"
+     },
+     "remain_days": "13 days left",
+     "remaining_time": 1126534
+    }
+   },
+   {
+    "id": 1845107,
+    "public_url": "jobs/sales-executive-utilized-1845107",
+    "title": "Sales Executive ",
+    "organization_id": 1917842,
+    "type": "jobs",
+    "subtype": "jobs",
+    "regn_open": 1,
+    "updated_at": "2026-12-06T10:39:15+05:30",
+    "region": "online",
+    "visibility": "public",
+    "details": "<p><strong>Full-Time Sales Executive (Salaried + Target-Linked Incentives)</strong></p>\n<ul>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Company:</strong><span style=\"font-weight: 400;\"> Utilized (utilized.in)</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Role:</strong><span style=\"font-weight: 400;\"> Full-Time Sales Executive / Business Development Executive</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Experience:</strong><span style=\"font-weight: 400;\"> 1&ndash;5+ Years (EdTech, Career Counseling, SaaS, or Inside Sales)</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Employment Type:</strong><span style=\"font-weight: 400;\"> Full-Time (Immediate Joining)</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Compensation:</strong><span style=\"font-weight: 400;\"> \u20b92.4 LPA &ndash; \u20b95.4 LPA fixed base (post-probation) + uncapped performance incentives &amp; quarterly bonuses</span></li>\n</ul>\n<p><strong>About Utilized</strong></p>\n<p><span style=\"font-weight: 400;\">Utilized (utilized.in) is an all-in-one AI interview preparation and placement platform for freshers and working professionals. From personalized AI Tutor prep roadmaps and an interactive basic-to-advanced DSA coding playground to ATS resume optimization, AI mock interviews, CV-boosting certification courses (Gen AI Tools, HR Recruitment, Digital Marketing), and dedicated placement support, Utilized bridges the gap between learning and getting hired.</span></p>\n<p><strong>Onboarding, Training &amp; Early Evaluation Terms (Mandatory)</strong></p>\n<ul>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Week 1 &mdash; Unpaid Product &amp; Pitch Immersion:</strong><span style=\"font-weight: 400;\"> The first 7 days are an unpaid, mandatory training period focused on mastering Utilized&rsquo;s platform features, pricing structure, objection handling, and sales pitch by heart.</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>First 15-Day Checkpoint &amp; Termination Clause:</strong><span style=\"font-weight: 400;\"> Performance is closely reviewed during the first 15 days post-training. Management reserves the right to terminate employment at any point during this window if zero sales are closed or if call quality, demo conversions, and pipeline movement show no clear traction.</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>3-Month Probation Tenure:</strong><span style=\"font-weight: 400;\"> Following the initial checkpoint, candidates serve a 3-month probation period on a fixed salary of \u20b912,000/month against monthly revenue targets before confirmation into permanent salary grades (\u20b920,000 &ndash; \u20b945,000/month).</span></li>\n</ul>\n<p><strong>Key Responsibilities</strong></p>\n<ul>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><span style=\"font-weight: 400;\">Execute high-volume outbound and inbound sales calls (minimum 60 calls and 6 product demos daily) to convert prospective learners into paid enrollments.</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><span style=\"font-weight: 400;\">Present Utilized&rsquo;s career readiness plans clearly while adhering to company discounting guidelines.</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><span style=\"font-weight: 400;\">Update CRM statuses accurately after every interaction and follow up relentlessly on warm leads and payment links.</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><span style=\"font-weight: 400;\">Consistently achieve and surpass assigned monthly revenue targets.</span></li>\n</ul>\n<p><strong>Compensation &amp; Growth Overview</strong></p>\n<ul>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Probation Period (3 Months):</strong><span style=\"font-weight: 400;\"> \u20b912,000/month fixed + above-target incentives.</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Post-Probation Fixed Salary Range:</strong><span style=\"font-weight: 400;\"> \u20b920,000 &ndash; \u20b945,000/month (\u20b92.4 LPA &ndash; \u20b95.4 LPA) depending on experience and target tier.</span></li>\n<li style=\"font-weight: 400;\" aria-level=\"1\"><strong>Incentives &amp; Bonuses:</strong><span style=\"font-weight: 400;\"> Per-sale incentives unlocked once 100% monthly target is achieved, plus a quarterly consistency bonus for hitting targets three months in a row.</span></li>\n</ul>\n<p><strong>Requirements</strong></p>\n<ul>\n<li><span style=\"font-weight: 400;\">1&ndash;5+ years of high-velocity B2C inside sales or EdTech closing experience with a track record of hitting revenue quotas.</span></li>\n<li><span style=\"font-weight: 400;\">Sharp verbal communication in English and Hindi, high resilience, and comfort with strict daily activity and conversion accountability.</span></li>\n<li><span style=\"font-weight: 400;\">Ability to join immediately and complete the 1-week unpaid product mastery phase.</span></li>\n</ul>",
+    "short_id": "PizfGBO",
+    "source": null,
+    "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b14475b16a7a_logosqu.png",
+    "organisation": {
+     "id": 1917842,
+     "name": "Utilized",
+     "public_url": "c/utilized-1917842",
+     "logoUrl": "",
+     "logoUrl2": "",
+     "show_evaluator_login_link": false,
+     "official_email_domains": null,
+     "tier": null
+    },
+    "seo_url": "https://unstop.com/jobs/sales-executive-utilized-1845107",
+    "status": "LIVE",
+    "tags": [],
+    "thumb": null,
+    "isPaid": false,
+    "festival": null,
+    "prizes": [],
+    "address_with_country_logo": {
+     "address": "",
+     "city": "",
+     "state": "",
+     "country": ""
+    },
+    "short_url": "https://unstop.com/o/PizfGBO",
+    "workfunction": [
+     {
+      "id": 1996,
+      "name": "Inside Sales",
+      "description": "",
+      "created_at": "2026-02-06T23:31:46+05:30",
+      "updated_at": "2026-02-06T23:31:46+05:30",
+      "work_function_name": null,
+      "batch_id": 11,
+      "pivot": {
+       "entity_id": 1845107,
+       "subject_id": 1996,
+       "id": 7123685,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 1999,
+      "name": "B2C Sales",
+      "description": "",
+      "created_at": "2026-02-06T23:31:46+05:30",
+      "updated_at": "2026-02-06T23:31:46+05:30",
+      "work_function_name": null,
+      "batch_id": 11,
+      "pivot": {
+       "entity_id": 1845107,
+       "subject_id": 1999,
+       "id": 7123686,
+       "ai_generated": true
+      }
+     }
+    ],
+    "assignedTag": {
+     "tag": null
+    },
+    "opportunity_config": {
+     "id": 1548236,
+     "opportunity_id": 1845107,
+     "banner_config": "{\"color\":\"color-bg3\",\"text\":\"Sales Executive \",\"type\":6,\"banner_data\":[3]}",
+     "show_registrations_count": 0,
+     "show_impressions": 1,
+     "show_team_size": 1,
+     "show_region": 1
+    },
+    "payment_services": [],
+    "filters": [
+     {
+      "id": 421,
+      "name": "Experienced Professionals",
+      "type": "eligible",
+      "subtype": null,
+      "file_name": "corporate",
+      "domain_id": 0,
+      "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/corporate.svg"
+     }
+    ],
+    "required_skills": [
+     {
+      "id": 644874,
+      "skill": "Sales Closing",
+      "skill_name": "Sales Closing",
+      "pivot": {
+       "entity_id": 1845107,
+       "subject_id": 644874,
+       "id": 7123680,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 647211,
+      "skill": "Sales Performance",
+      "skill_name": "Sales Performance",
+      "pivot": {
+       "entity_id": 1845107,
+       "subject_id": 647211,
+       "id": 7123681,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 645802,
+      "skill": "Communication Skills",
+      "skill_name": "Communication Skills",
+      "pivot": {
+       "entity_id": 1845107,
+       "subject_id": 645802,
+       "id": 7123682,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 647212,
+      "skill": "Sales Pipeline Management",
+      "skill_name": "Sales Pipeline Management",
+      "pivot": {
+       "entity_id": 1845107,
+       "subject_id": 647212,
+       "id": 7123683,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 646834,
+      "skill": "Objection Handling",
+      "skill_name": "Objection Handling",
+      "pivot": {
+       "entity_id": 1845107,
+       "subject_id": 646834,
+       "id": 7123684,
+       "ai_generated": true
+      }
+     }
+    ],
+    "locations": [],
+    "jobDetail": {
+     "entity_id": 1845107,
+     "max_salary": 500000,
+     "currency": "fa-rupee",
+     "locations": [],
+     "type": "wfh",
+     "min_salary": 300000,
+     "show_salary": 1,
+     "min_experience": null,
+     "max_experience": null,
+     "timing": "full_time",
+     "paid_unpaid": "paid",
+     "pay_in": "annually",
+     "not_disclosed": false
+    },
+    "end_date": "2026-12-19T00:00:00+05:30",
+    "approved_date": "2026-12-05 23:36:39 GMT+0530",
+    "viewsCount": 9294,
+    "registerCount": 5,
+    "regnRequirements": {
+     "opportunity_id": 1845107,
+     "start_regn_dt": "2026-12-05T00:00:00+05:30",
+     "end_regn_dt": "2026-12-19T00:00:00+05:30",
+     "show_deadline": 1,
+     "min_team_size": 1,
+     "max_team_size": 1,
+     "work_location_type": "city",
+     "eligibility": "{\"sector\":[\"corporates\"],\"engineering\":[],\"bSchools\":[],\"arts\":[],\"medicine\":[],\"law\":[],\"others\":[\"all\"],\"experience\":[\"1 year\",\"2 years\",\"3 years\",\"4 years\",\"5 years\"],\"studentPassoutYearsSelected\":[\"all\"],\"fresherPassoutYearsSelected\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null,\"fresherEligibility\":null}",
+     "reg_status": "STARTED",
+     "remainingDaysArray": {
+      "durations": 12,
+      "text": " days left"
+     },
+     "remain_days": "12 days left",
+     "remaining_time": 1040370
+    }
+   },
+   {
+    "id": 1769867,
+    "public_url": "jobs/customer-support-executive-ehire-tech-services-mohali-1769867",
+    "title": "Customer Support Executive",
+    "organization_id": 974967,
+    "type": "jobs",
+    "subtype": "jobs",
+    "regn_open": 1,
+    "updated_at": "2026-10-28T18:48:34+05:30",
+    "region": "online",
+    "visibility": "public",
+    "details": "<p><strong>eHire Tech Services, Mohali is hiring for Customer Support Executive!</strong></p>\n<p><strong>About the Company:</strong></p>\n<p>eHire Tech Services, Mohali is hiring Customer Support Executives for opportunities in the BPO and KPO industry across Mohali and Chandigarh. The role offers a structured professional environment where fresh graduates and experienced customer service professionals can build strong careers while supporting customers and business operations.</p>\n<p><strong>Responsibilities:</strong></p>\n<ul>\n<li>Handle customer interactions through the assigned communication channels in a courteous and professional manner.</li>\n<li>Understand customer requirements, provide accurate information, and resolve routine queries within defined timelines.</li>\n<li>Record conversations, requests, and resolutions accurately in the relevant systems.</li>\n<li>Escalate complex issues to the appropriate internal team and follow up until closure.</li>\n<li>Meet quality, productivity, attendance, and customer satisfaction expectations.</li>\n<li>Follow company processes, data privacy standards, and service guidelines consistently.</li>\n</ul>\n<p><strong>Requirements</strong>:</p>\n<ul>\n<li>Open to fresh graduates and candidates with prior customer support, BPO, or KPO experience.</li>\n<li>Strong verbal and written communication skills with a customer-first approach.</li>\n<li>Good listening, problem-solving, and interpersonal abilities.</li>\n<li>Comfort with basic computer operations and learning customer relationship or workflow systems.</li>\n<li>Professional conduct, reliability, and willingness to work in a full-time, office-based role.</li>\n</ul>\n<p>This is a full-time Customer Support Executive opportunity in the BPO and KPO industry, based in Mohali or Chandigarh. The compensation range is \u20b923,000 to \u20b930,000 CTC per month, subject to the applicable company structure and hiring terms.</p>",
+    "short_id": "gQfaGN8",
+    "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6ace27b7ec671_organisation_image-GY7Ma56jer5683279oQm7CfPsb.png",
+    "organisation": {
+     "id": 974967,
+     "name": "eHire Tech Services, Mohali",
+     "public_url": "c/ehire-tech-services-mohali-974967",
+     "logoUrl": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-GY7Ma56jer5683279oQm7CfPsb.png",
+     "logoUrl2": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-GY7Ma56jer5683279oQm7CfPsb.png",
+     "show_evaluator_login_link": false,
+     "official_email_domains": null,
+     "tier": 3
+    },
+    "seo_url": "https://unstop.com/jobs/customer-support-executive-ehire-tech-services-mohali-1769867",
+    "status": "LIVE",
+    "tags": [],
+    "thumb": null,
+    "isPaid": false,
+    "festival": null,
+    "prizes": [],
+    "address_with_country_logo": {
+     "address": "",
+     "city": "",
+     "state": "",
+     "country": ""
+    },
+    "short_url": "https://unstop.com/o/gQfaGN8",
+    "workfunction": [
+     {
+      "id": 1969,
+      "name": "Customer Support",
+      "description": "",
+      "created_at": "2026-02-06T23:31:46+05:30",
+      "updated_at": "2026-02-06T23:31:46+05:30",
+      "work_function_name": null,
+      "batch_id": 11,
+      "pivot": {
+       "entity_id": 1769867,
+       "subject_id": 1969,
+       "id": 6537478,
+       "ai_generated": true
+      }
+     }
+    ],
+    "assignedTag": {
+     "tag": null
+    },
+    "opportunity_config": {
+     "id": 1463474,
+     "opportunity_id": 1769867,
+     "banner_config": "{\"color\":\"color-bg5\",\"text\":\"Customer Support Executive\",\"type\":6,\"banner_data\":[3]}",
+     "show_registrations_count": 0,
+     "show_impressions": 1,
+     "show_team_size": 1,
+     "show_region": 1
+    },
+    "payment_services": [],
+    "filters": [
+     {
+      "id": 421,
+      "name": "Experienced Professionals",
+      "type": "eligible",
+      "subtype": null,
+      "file_name": "corporate",
+      "domain_id": 0,
+      "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/corporate.svg"
+     },
+     {
+      "id": 679,
+      "name": "Fresher",
+      "type": "eligible",
+      "subtype": null,
+      "file_name": "fresher",
+      "domain_id": 0,
+      "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/fresher.svg"
+     }
+    ],
+    "required_skills": [
+     {
+      "id": 645906,
+      "skill": "Customer Service",
+      "skill_name": "Customer Service",
+      "pivot": {
+       "entity_id": 1769867,
+       "subject_id": 645906,
+       "id": 6537464,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 645802,
+      "skill": "Communication Skills",
+      "skill_name": "Communication Skills",
+      "pivot": {
+       "entity_id": 1769867,
+       "subject_id": 645802,
+       "id": 6537465,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 643144,
+      "skill": "Active Listening",
+      "skill_name": "Active Listening",
+      "pivot": {
+       "entity_id": 1769867,
+       "subject_id": 643144,
+       "id": 6537466,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 1373,
+      "skill": "Problem Solving",
+      "skill_name": "Problem Solving",
+      "pivot": {
+       "entity_id": 1769867,
+       "subject_id": 1373,
+       "id": 6537467,
+       "ai_generated": true
+      }
+     },
+     {
+      "id": 645886,
+      "skill": "CRM Software",
+      "skill_name": "CRM Software",
+      "pivot": {
+       "entity_id": 1769867,
+       "subject_id": 645886,
+       "id": 6537468,
+       "ai_generated": true
+      }
+     }
+    ],
+    "locations": [
+     {
+      "id": 1866313,
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "country": "India",
+      "addressable_id": 1769867,
+      "addressable_type": "App\\Model\\Opportunity"
+     },
+     {
+      "id": 1866314,
+      "city": "Mohali",
+      "state": "Punjab",
+      "country": "India",
+      "addressable_id": 1769867,
+      "addressable_type": "App\\Model\\Opportunity"
+     }
+    ],
+    "jobDetail": {
+     "entity_id": 1769867,
+     "max_salary": 30000,
+     "currency": "fa-rupee",
+     "locations": [
+      "Chandigarh",
+      "Mohali"
+     ],
+     "type": "in_office",
+     "min_salary": 23000,
+     "show_salary": 1,
+     "min_experience": null,
+     "max_experience": null,
+     "timing": "full_time",
+     "paid_unpaid": "paid",
+     "pay_in": "monthly",
+     "not_disclosed": false
+    },
+    "end_date": "2026-10-27T00:00:00+05:30",
+    "approved_date": "2026-10-13 18:15:42 GMT+0530",
+    "viewsCount": 13102,
+    "registerCount": 28,
+    "regnRequirements": {
+     "opportunity_id": 1769867,
+     "start_regn_dt": "2026-10-13T00:00:00+05:30",
+     "end_regn_dt": "2026-10-27T00:00:00+05:30",
+     "show_deadline": 1,
+     "min_team_size": 1,
+     "max_team_size": 1,
+     "work_location_type": "city",
+     "eligibility": "{\"sector\":[\"fresher\",\"corporates\"],\"experience\":[\"1 year\"],\"fresherEligibility\":null,\"professionalEligibility\":null,\"studentPassoutYearsSelected\":[\"all\"],\"fresherPassoutYearsSelected\":[2025,2026]}",
+     "reg_status": "FINISHED",
+     "remainingDaysArray": {
+      "durations": null,
+      "text": "Ended"
+     },
+     "remain_days": "Ended",
+     "remaining_time": -3539039
+    }
+   }
+  ]
+ }
+}

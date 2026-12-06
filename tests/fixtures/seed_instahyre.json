@@ -1,0 +1,119 @@
+{
+ "objects": [
+  {
+   "resource_uri": "/api/v1/job_search/447488",
+   "employer": {
+    "resource_uri": "/api/v1/candidate_opportunity_employer/44470",
+    "profile_image_src": "https://media.instahyre.com/images/profile/base/employer/44470/66e7175715/roku.webp",
+    "id": 44470,
+    "company_name": "Roku",
+    "company_tagline": "#1 TV streaming platform in the US",
+    "company_founded": 2002,
+    "employee_count": 1000,
+    "instahyre_note": "Roku makes streaming TVs, players, audio devices and smart home products, develops a TV operating system, and creates original shows for its free channel.",
+    "instahyre_note_short": "Roku makes streaming TVs and players, and creates original shows for its free channel.",
+    "show_diversity_employer_icon": false,
+    "show_featured_employer_icon": false
+   },
+   "interview_status": null,
+   "reviewed_at": null,
+   "public_url": "https://www.instahyre.com/job-447488-sr-manager-software-engineering-at-roku-bangalore/",
+   "is_strong_match": null,
+   "score": null,
+   "candidate_title": "Sr. Manager - Software Engineering",
+   "id": 447488,
+   "title": "Sr. Manager - Software Engineering",
+   "locations": "Bangalore",
+   "keywords": [
+    "APIs",
+    "Backend",
+    "Cloud",
+    "Distributed",
+    "Engineering Manager",
+    "Java",
+    "Kotlin",
+    "Microservices",
+    "Scala",
+    "Software Engineer"
+   ],
+   "accept_outstation": true,
+   "gender": 0,
+   "is_sourced": false
+  },
+  {
+   "resource_uri": "/api/v1/job_search/441586",
+   "employer": {
+    "resource_uri": "/api/v1/candidate_opportunity_employer/458",
+    "profile_image_src": "https://media.instahyre.com/images/profile/base/employer/458/4b07abd054/swiggy.webp",
+    "id": 458,
+    "company_name": "Swiggy",
+    "company_tagline": "decoding hyperlocal",
+    "company_founded": 2014,
+    "employee_count": 1000,
+    "instahyre_note": "Swiggy operates a delivery platform offering restaurant food, instant groceries and concierge services, using technology to support its delivery network.",
+    "instahyre_note_short": "Swiggy operates a delivery platform for restaurant food, groceries and concierge services.",
+    "show_diversity_employer_icon": false,
+    "show_featured_employer_icon": false
+   },
+   "interview_status": null,
+   "reviewed_at": null,
+   "public_url": "https://www.instahyre.com/job-441586-android-developer-at-swiggy-bangalore/",
+   "is_strong_match": null,
+   "score": null,
+   "candidate_title": "Android Developer",
+   "id": 441586,
+   "title": "Android Developer",
+   "locations": "Bangalore",
+   "keywords": [
+    "Android",
+    "Coroutines",
+    "Dagger",
+    "Flow",
+    "Hilt",
+    "Kotlin",
+    "MVVM",
+    "Room",
+    "SDK"
+   ],
+   "accept_outstation": true,
+   "gender": 0,
+   "is_sourced": false
+  },
+  {
+   "resource_uri": "/api/v1/job_search/514409",
+   "employer": {
+    "resource_uri": "/api/v1/candidate_opportunity_employer/55193",
+    "profile_image_src": "https://media.instahyre.com/images/profile/base/employer/55193/8618e6d9a6/wizzme_ai_logo.webp",
+    "id": 55193,
+    "company_name": "Wizzme",
+    "company_tagline": "AI native social network",
+    "company_founded": 2026,
+    "employee_count": 1,
+    "instahyre_note": "Wizzme is an AI-powered social network that helps people discover others and access insights from their experiences for decisions and personal goals.",
+    "instahyre_note_short": "Wizzme is an AI-powered social network for finding people and their experiences.",
+    "show_diversity_employer_icon": false,
+    "show_featured_employer_icon": false
+   },
+   "interview_status": null,
+   "reviewed_at": null,
+   "public_url": "https://www.instahyre.com/job-514409-ai-backend-systems-at-wizzme-bangalore-work-from-home/",
+   "is_strong_match": null,
+   "score": null,
+   "candidate_title": "AI & Backend Systems",
+   "id": 514409,
+   "title": "AI & Backend Systems",
+   "locations": "Bangalore,Work From Home",
+   "keywords": [
+    "Agents",
+    "Backend",
+    "Distributed Systems",
+    "Evaluation",
+    "LLM",
+    "Retrieval"
+   ],
+   "accept_outstation": true,
+   "gender": 0,
+   "is_sourced": false
+  }
+ ]
+}
