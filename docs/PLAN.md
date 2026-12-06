@@ -69,7 +69,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - `python -m stale_check.vision --measure <jpg>` prints the input token count from `count_tokens` and the cost per check (needs `ANTHROPIC_API_KEY` in the shell)
   - Not in this feature: deciding when vision runs
 
-- [ ] **Pipeline, cache and CLI**: `check(url, db, client, allow_vision)` runs the three steps and saves the result
+- [x] **Pipeline, cache and CLI**: `check(url, db, client, allow_vision)` runs the three steps and saves the result
   - Touches: `stale_check/check.py`, `tests/test_check.py`
   - Builds on: all features above
   - Done when (tests use a fake `load`, fake `api_verdict` and fake vision, and an in-memory SQLite db):
@@ -81,7 +81,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - `python -m stale_check.check <url> [--no-vision]` prints the `Result` as JSON
   - Not in this feature: the staleness score
 
-- [ ] **Audit picks file** (needs a person): collect the 20 Elip pick URLs into `data/audit_picks.csv`
+- [x] **Audit picks file** (needs a person): collect the 20 Elip pick URLs into `data/audit_picks.csv`
   - Touches: `data/audit_picks.csv`
   - Builds on: nothing
   - Done when:
@@ -90,15 +90,15 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - The examduo.ai row settles its source (the plan said foundit, the review doc said LinkedIn)
   - Not in this feature: running the checker
 
-- [ ] **Audit script**: `scripts/audit.py` checks every pick and proves the 5 misses are caught
+- [x] **Audit script**: `scripts/audit.py` checks every pick and proves the 5 misses are caught
   - Touches: `scripts/audit.py`, `tests/test_audit.py`
   - Builds on: Pipeline, Audit picks file
   - Done when:
     - It upserts each pick into `jobs` with `elip_pick=1` and its label, runs `check` on it, and prints a table: company, label, verdict, reason
-    - It prints `closed caught: X/5` and `open marked closed: Y`, and exits 0 only when every `label=closed` pick is closed and no `label=open` pick is closed (tested on a fake check)
+    - It prints `closed caught: X/N` (N = the `label=closed` picks, 9 as of 6 Dec) and `open marked closed: Y`, and exits 0 only when every `label=closed` pick is closed and no `label=open` pick is closed (tested on a fake check)
   - Not in this feature: seeding other jobs
 
-**Gate:** `uv run poe check` passes and `uv run python scripts/audit.py` exits 0. Needs the audit picks file confirmed by Sarthak.
+**Gate:** `uv run poe check` passes and `uv run python -m scripts.audit` exits 0. Needs the audit picks file confirmed by Sarthak.
 
 ## Phase 2: Score and evidence
 

@@ -9,6 +9,7 @@ from threading import Thread
 from typing import Any
 
 import pytest
+from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
 from stale_check import browser
@@ -152,6 +153,23 @@ def test_navigation_timeout_returns_an_empty_page(
     page = load(url, None)
 
     assert page == Page(status=None, final_url=url, text="", html="", screenshot=None, viewport=b"")
+
+
+def test_page_that_navigates_during_the_snapshot_keeps_its_status_and_nothing_else(
+    site: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def navigated_away(page: object) -> None:
+        raise PlaywrightError(
+            "Execution context was destroyed, most likely because of a navigation"
+        )
+
+    monkeypatch.setattr(browser, "outline_closed_phrases", navigated_away)
+    url = f"{site}/job.html"
+
+    page = load(url, tmp_path / "shots")
+
+    assert page.status == 200
+    assert (page.text, page.html, page.screenshot, page.viewport) == ("", "", None, b"")
 
 
 def test_saved_fixture_rebuilds_the_loaded_page(site: str, tmp_path: Path) -> None:

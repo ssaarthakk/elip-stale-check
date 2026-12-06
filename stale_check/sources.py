@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from stale_check.browser import Page
 
 Source = Literal["linkedin", "instahyre", "unstop", "internshala", "foundit", "other"]
+Status = Literal["open", "closed", "unknown"]
 
 CLOSED_PHRASES = (
     "no longer accepting applications",
@@ -38,7 +39,7 @@ LINKEDIN_JOB_PATH = re.compile(r"^/jobs/view/(?:.*-)?(\d+)/?$")
 LINKEDIN_GUEST_URL = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{job_id}"
 INSTAHYRE_JOB_PATH = re.compile(r"^/job-(\d+)-[^/]+/?$")
 INSTAHYRE_SEARCH_PATH = "/search-jobs"
-UNSTOP_JOB_PATH = re.compile(r"^/jobs/.+-(\d+)/?$")
+UNSTOP_JOB_PATH = re.compile(r"^/(?:jobs|internships)/.+-(\d+)/?$")
 INTERNSHALA_DETAIL_PATH = re.compile(r"^/(?:job|internship)/detail/[^/]*?(\d+)/?$")
 FOUNDIT_JOB_PATH = re.compile(r"^/job/.+-(\d+)/?$")
 UNSTOP_API_URL = "https://unstop.com/api/public/competition/{job_id}"
@@ -51,7 +52,7 @@ JSON_LD_SCRIPT = re.compile(
 
 @dataclass(frozen=True)
 class Verdict:
-    status: Literal["open", "closed", "unknown"]
+    status: Status
     reason: str
     confidence: float
 

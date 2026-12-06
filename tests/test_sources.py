@@ -211,6 +211,11 @@ def test_identify_unstop_job_url() -> None:
     assert identify(url) == ("unstop", "1846086")
 
 
+def test_identify_unstop_internship_url() -> None:
+    url = "https://unstop.com/internships/software-engineer-internship-2027-agoda-1821519"
+    assert identify(url) == ("unstop", "1821519")
+
+
 def test_identify_unstop_non_job_page_is_other() -> None:
     assert identify("https://unstop.com/competitions/hackathon-1846086") == ("other", None)
 

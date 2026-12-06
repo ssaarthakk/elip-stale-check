@@ -129,7 +129,11 @@ def load(url: str, shot_dir: Path | None = Path("data/shots")) -> Page:
             except PlaywrightError:
                 return Page(None, url, "", "", None, b"")
             page.wait_for_timeout(SETTLE_MS)
-            return snapshot(page, response.status if response else None, url, shot_dir)
+            status = response.status if response else None
+            try:
+                return snapshot(page, status, url, shot_dir)
+            except PlaywrightError:
+                return Page(status, page.url, "", "", None, b"")
         finally:
             chromium.close()
 

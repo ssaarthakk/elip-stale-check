@@ -39,6 +39,8 @@ url -> identify(url) -> source, job_id
 
 The staleness score sits in front of this. `fresh_or_check(url)` returns the latest saved result when `needs_check(stale_score(...))` is false, and runs a new check otherwise. A job that was never checked always gets checked.
 
+Step records: `api` appears only when the source has an API rule and it answered. `page` always appears: its outcome is the page verdict, `undecided` when no rule matched, or `skipped` ("screenshot only") when the API had decided. `vision` appears only when steps 1 and 2 gave no verdict: its outcome is the answer, or `skipped` when `allow_vision` is false (the result is then unknown "undecided, vision skipped" with `step="page"`, so it does not count against the daily vision budget). An API verdict of any status, `unknown` included, decides; the page is then loaded for the screenshot only. `BlockedURL` from `browser.load` propagates and saves nothing.
+
 Safety rule: a login wall, captcha, 401/403/429, 5xx, timeout or network error is `unknown`, never `closed` and never `open`.
 
 ## Contracts
@@ -56,7 +58,7 @@ class Page:
     viewport: bytes  # 1280x800 JPEG (quality 60) of the first screen, for vision; b"" on error
 ```
 
-- `load(url: str, shot_dir: Path | None = Path("data/shots")) -> Page`. `shot_dir=None` takes no screenshot and no viewport image (`screenshot=None`, `viewport=b""`). A navigation timeout or network error returns `Page(None, url, "", "", None, b"")`.
+- `load(url: str, shot_dir: Path | None = Path("data/shots")) -> Page`. `shot_dir=None` takes no screenshot and no viewport image (`screenshot=None`, `viewport=b""`). A navigation timeout or network error returns `Page(None, url, "", "", None, b"")`. A page that navigates away during the snapshot (LinkedIn's 429 page redirects to its home page) keeps its status and final URL, with empty text and HTML and no screenshot.
 - Chromium headless, viewport 1280x800, `USER_AGENT` is a current desktop Chrome on Windows string, `goto` with `wait_until="domcontentloaded"` and a 20 s timeout, then a 1.5 s wait.
 - Throttle: `throttle(host, now=time.monotonic, sleep=time.sleep)` keeps at least 2 s between loads of one host, 5 s for `www.linkedin.com`. A module-level `dict[str, float]` (`next_allowed`) of next-allowed times behind a `threading.Lock`.
 - `is_public(url) -> bool`: scheme is http or https, and every IP the host resolves to has `ip_address(...).is_global`. `load` raises `BlockedURL` when it is false. A `page.route("**/*")` handler aborts any request whose host is not public, so a redirect cannot reach a private address.
@@ -107,7 +109,7 @@ Confidence (default): API answer 0.95, source-specific page rule 0.9, generic pa
 - `identify(url) -> tuple[Source, str | None]` returns the source and job id.
   - LinkedIn: `linkedin.com/jobs/view/<slug>-<id>` or `/jobs/view/<id>`, or a `currentJobId=<id>` query. The id is the digits.
   - Instahyre: `instahyre.com/job-<id>-<slug>/`.
-  - Unstop: `unstop.com/jobs/<slug>-<id>`, the id is the trailing digits.
+  - Unstop: `unstop.com/jobs/<slug>-<id>` or `unstop.com/internships/<slug>-<id>`, the id is the trailing digits. Both use the same API.
   - Internshala: `internshala.com/job/detail/<slug>` or `/internship/detail/<slug>`. The id is the trailing digits, glued to the company slug with no dash (`...-at-talentxo1796121493`). Tracking queries are ignored.
   - foundit: `foundit.in/job/<slug>-<id>`, the id is the trailing digits.
   - Anything else: `("other", None)`.
