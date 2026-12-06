@@ -16,7 +16,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
 
 ## Phase 1: The checker
 
-- [ ] **Browser loader**: `browser.load(url)` opens a page in headless Chrome and returns a `Page` with a screenshot
+- [x] **Browser loader**: `browser.load(url)` opens a page in headless Chrome and returns a `Page` with a screenshot
   - Touches: `stale_check/browser.py`, `tests/test_browser.py`, `tests/conftest.py`; delete `tests/test_package.py`
   - Builds on: nothing
   - Done when:
@@ -28,7 +28,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - `python -m stale_check.browser <url> --save tests/fixtures/x` writes `x.html`, `x.txt`, `x.json`; `load_fixture("x")` in `conftest.py` rebuilds the `Page`
   - Not in this feature: any source rule
 
-- [ ] **Blocked and generic rules plus LinkedIn**: `identify`, `page_url`, `page_verdict` with the blocked rules, the generic rules and the LinkedIn rule
+- [x] **Blocked and generic rules plus LinkedIn**: `identify`, `page_url`, `page_verdict` with the blocked rules, the generic rules and the LinkedIn rule
   - Touches: `stale_check/sources.py`, `tests/test_sources.py`, `tests/fixtures/linkedin_*`
   - Builds on: Browser loader
   - Done when:
@@ -39,18 +39,18 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - On an `other` page: 410 → closed; `final_url` ending `?error=true` → closed; text "This position has been filled" → closed; JobPosting JSON-LD → open (0.7); none of these → None
   - Not in this feature: Instahyre, Unstop, Internshala, foundit
 
-- [ ] **Instahyre and Unstop rules**
+- [x] **Instahyre and Unstop rules**
   - Touches: `stale_check/sources.py`, `tests/test_sources.py`, `tests/fixtures/instahyre_*`, `tests/fixtures/unstop_*.json`
   - Builds on: Blocked and generic rules
   - Done when:
     - `identify` handles `instahyre.com/job-<id>-<slug>/` and `unstop.com/jobs/<slug>-<id>`
-    - Saved real Instahyre pages (find a closed one through Instahyre's search API): closed → closed; open → open; 404 → unknown
+    - Saved real Instahyre pages (the closed one is the Chevron pick from Sarthak's Elip picks, since the search API returns only open jobs): closed → closed; open → open; a bogus id (redirect to `/search-jobs`) and a 404 → unknown
     - Saved real Unstop API bodies: finished → closed; `remain_days == "Ended"` with `regn_open: 1` → closed; a past `end_regn_dt` → closed; open → open; a bogus id (HTTP 200, `status_code: 404` in the body) → unknown "unknown job id". The exact JSON paths are recorded in `docs/ARCHITECTURE.md`
     - `api_verdict` returns None for every source except Unstop
     - Tests pass the API body to a pure function; only `api_verdict` touches the network
   - Not in this feature: the pipeline
 
-- [ ] **Internshala and foundit rules**
+- [x] **Internshala and foundit rules**
   - Touches: `stale_check/sources.py`, `tests/test_sources.py`, `tests/fixtures/internshala_*`, `tests/fixtures/foundit_*`, `docs/ARCHITECTURE.md`
   - Builds on: Blocked and generic rules
   - Done when:
@@ -59,7 +59,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - If a site blocks headless Chrome, its fixture shows that and the test asserts unknown, and the signals table says so
   - Not in this feature: seeding listings
 
-- [ ] **Vision fallback**: `vision.ask(page, client)` asks Claude Haiku when the rules can't decide
+- [x] **Vision fallback**: `vision.ask(page, client)` asks Claude Haiku when the rules can't decide
   - Touches: `stale_check/vision.py`, `tests/test_vision.py`
   - Builds on: Browser loader
   - Done when:

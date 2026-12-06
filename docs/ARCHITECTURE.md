@@ -56,11 +56,11 @@ class Page:
     viewport: bytes  # 1280x800 JPEG (quality 60) of the first screen, for vision; b"" on error
 ```
 
-- `load(url: str, shot_dir: Path | None = Path("data/shots")) -> Page`. `shot_dir=None` takes no screenshot.
+- `load(url: str, shot_dir: Path | None = Path("data/shots")) -> Page`. `shot_dir=None` takes no screenshot and no viewport image (`screenshot=None`, `viewport=b""`). A navigation timeout or network error returns `Page(None, url, "", "", None, b"")`.
 - Chromium headless, viewport 1280x800, `USER_AGENT` is a current desktop Chrome on Windows string, `goto` with `wait_until="domcontentloaded"` and a 20 s timeout, then a 1.5 s wait.
-- Throttle: at least 2 s between loads of one host, 5 s for `www.linkedin.com`. A module-level `dict[str, float]` of next-allowed times behind a `threading.Lock`.
+- Throttle: `throttle(host, now=time.monotonic, sleep=time.sleep)` keeps at least 2 s between loads of one host, 5 s for `www.linkedin.com`. A module-level `dict[str, float]` (`next_allowed`) of next-allowed times behind a `threading.Lock`.
 - `is_public(url) -> bool`: scheme is http or https, and every IP the host resolves to has `ip_address(...).is_global`. `load` raises `BlockedURL` when it is false. A `page.route("**/*")` handler aborts any request whose host is not public, so a redirect cannot reach a private address.
-- Before the screenshot, if the text contains a phrase from `sources.CLOSED_PHRASES`, the element holding it gets `outline: 3px solid red`.
+- Before the screenshots (so only when `shot_dir` is set), `outline_closed_phrases(page)` gives every element whose own text holds a phrase from `sources.CLOSED_PHRASES` the style `outline: 3px solid red`. `text` and `html` are read after that, so `html` carries the inline style.
 - `python -m stale_check.browser <url> --save tests/fixtures/<name>` writes `<name>.html`, `<name>.txt` (the text) and `<name>.json` (`{"status", "final_url"}`). Tests build a `Page` from these with `load_fixture(name)` in `tests/conftest.py`.
 
 ### Verdict and Result
@@ -108,10 +108,11 @@ Confidence (default): API answer 0.95, source-specific page rule 0.9, generic pa
   - LinkedIn: `linkedin.com/jobs/view/<slug>-<id>` or `/jobs/view/<id>`, or a `currentJobId=<id>` query. The id is the digits.
   - Instahyre: `instahyre.com/job-<id>-<slug>/`.
   - Unstop: `unstop.com/jobs/<slug>-<id>`, the id is the trailing digits.
-  - Internshala and foundit: the trailing digits of the path (confirm on real URLs).
+  - Internshala: `internshala.com/job/detail/<slug>` or `/internship/detail/<slug>`. The id is the trailing digits, glued to the company slug with no dash (`...-at-talentxo1796121493`). Tracking queries are ignored.
+  - foundit: `foundit.in/job/<slug>-<id>`, the id is the trailing digits.
   - Anything else: `("other", None)`.
 - `page_url(source, job_id, url) -> str`: LinkedIn loads `https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/<id>`; every other source loads the original URL.
-- `api_verdict(source, job_id) -> Verdict | None` uses `httpx` with `browser.USER_AGENT` and a 15 s timeout. Only Unstop has an API rule.
+- `api_verdict(source, job_id) -> Verdict | None` uses `httpx` with `browser.USER_AGENT`, a 15 s timeout and `browser.throttle`. Only Unstop has an API rule. `unstop_verdict(body, now)` is the pure part; 429, 401, 403 and 5xx, a network error and a body that is not JSON give unknown.
 - `page_verdict(source, page) -> Verdict | None`, in this order:
   1. Blocked → unknown: `status` is None, 401, 403, 429 or 5xx; `final_url` contains `authwall`, `login`, `signin`, `checkpoint` or `captcha`; or the lowercased text contains "verify you are human", "unusual traffic", "are you a robot", "enable javascript and cookies" or "access denied".
   2. The source's own rule (table below).
@@ -125,11 +126,11 @@ Confidence (default): API answer 0.95, source-specific page rule 0.9, generic pa
 
 | Source | Rule | Trap |
 |---|---|---|
-| Instahyre | 404 → unknown. "no longer accepting applications" and no JobPosting JSON-LD → closed. JSON-LD present → open | Its search API still returns closed jobs |
-| LinkedIn (guest `jobPosting/<id>`) | `closed-job` in the HTML or "no longer accepting applications" in the text → closed. 404 → closed ("deleted"). Open marker: record it from the open fixture | 429 after about 3 fast requests → unknown. Throttle |
-| Unstop (`GET https://unstop.com/api/public/competition/<id>`) | `status == "FINISHED"`, or `regnRequirements.remain_days == "Ended"`, or `end_regn_dt` before now → closed. Otherwise open. Record the exact JSON paths from the fixture | `regn_open` stays 1 after close. A bogus id returns 200 with `status_code: 404` in the body → unknown |
-| Internshala | TO VERIFY in Phase 1 | |
-| foundit | TO VERIFY in Phase 1 | |
+| Instahyre | A 404, or a redirect to `/search-jobs` (what a bogus id does: HTTP 200 and the search page) → unknown "job not found". "no longer accepting applications" in the text and no JobPosting JSON-LD → closed. JobPosting JSON-LD and no such text → open. Anything else → generic rules | Its search API returned only open jobs on Dec 6, but a closed job (Chevron, id 492197) keeps its page, with the Apply button and the closed text. Its JSON-LD block has no JobPosting |
+| LinkedIn (guest `jobPosting/<id>`) | `closed-job` in the HTML or "no longer accepting applications" in the text → closed. 404 → closed ("deleted"). An `apply-link` tracking name in the HTML (the Apply button) → open. No marker → generic rules | 429 after about 3 fast requests → unknown. Throttle |
+| Unstop (`GET https://unstop.com/api/public/competition/<id>`) | In the body, `data.competition.status == "FINISHED"` → closed "registration finished"; `data.competition.regnRequirements.remain_days == "Ended"` → closed "registration ended"; `data.competition.regnRequirements.end_regn_dt` (ISO 8601 with offset) before now → closed "deadline passed". Otherwise open. A body of another shape → unknown "unexpected response" | `regn_open` stays 1 after close. A bogus id returns HTTP 200 with `data.status_code == 404` and `data.competition == null` → unknown "unknown job id". Its listing API (`/api/public/opportunity/search-result`) still shows `status: LIVE` for jobs whose deadline passed |
+| Internshala (`job/detail/...`, `internship/detail/...`) | "applications are closed for this job" in the text → closed "applications closed". JobPosting JSON-LD → open. Anything else → generic rules | A closed page keeps HTTP 200 and its Apply button, now `disabled` and with no JobPosting JSON-LD. The company careers page shows "Applications Closed" per job, but only the detail page is checked |
+| foundit (`job/<slug>-<id>`) | No rule. Akamai answers headless Chrome with HTTP 403 "Access Denied" for open and closed jobs alike, so the blocked rule gives unknown "blocked (HTTP 403)" | Search snippets show "This job is no longer accepting applications" on closed jobs, but a real browser session never sees it. Don't read foundit through any other route |
 | Other hosts | Generic rules, then vision | Indeed and Wellfound bot walls → unknown |
 
 ### Vision (`vision.py`)
@@ -139,7 +140,9 @@ Confidence (default): API answer 0.95, source-specific page rule 0.9, generic pa
 - Input: the viewport JPEG plus the first 3000 characters of `page.text`.
 - Prompt: "Is this job posting still accepting applications? Answer unknown if the page is a login wall, captcha, or error."
 - `client is None` (no API key) → `Verdict("unknown", "vision unavailable", 0.0)`, 0, 0.
-- Cost: `input_tokens * 0.10 / 1e6 + output_tokens * 0.50 / 1e6` dollars.
+- The answer's `status` and `reason` become the verdict. Confidence is 0.6 for open and closed, 0.0 for unknown. An answer that is not JSON, or has a `status` outside the enum or no string `reason`, gives `Verdict("unknown", ...)` with the real token counts. `evidence_text` is in the schema so the model must quote the page, but it is not saved. An API error from the SDK (which already retries) propagates to the caller.
+- Cost: `cost_usd(input_tokens, output_tokens)` = `input_tokens * 0.10 / 1e6 + output_tokens * 0.50 / 1e6` dollars.
+- `python -m stale_check.vision --measure <jpg>` sends the JPEG plus 3000 characters of filler text to `count_tokens` and prints the input tokens and the cost per check, assuming 200 output tokens (`ASSUMED_OUTPUT_TOKENS`). It needs credentials for the SDK in the shell.
 
 ### Staleness score (`score.py`)
 
