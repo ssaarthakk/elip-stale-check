@@ -10,7 +10,7 @@ from typing import Literal, cast
 
 import anthropic
 
-from stale_check import browser, sources, vision
+from stale_check import browser, score, sources, vision
 from stale_check.sources import Status, Verdict
 
 SCHEMA = """
@@ -163,14 +163,67 @@ def check(
     return result
 
 
+def hours_since(moment: str) -> float:
+    return (datetime.now(UTC) - parse_utc(moment)).total_seconds() / 3600
+
+
+def parse_utc(moment: str) -> datetime:
+    parsed = datetime.fromisoformat(moment)
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+
+
+def needs_fresh_check(url: str, db: sqlite3.Connection) -> bool:
+    saved = latest(db, url)
+    if saved is None:
+        return True
+    row = db.execute("SELECT posted_at, applicants FROM jobs WHERE url = ?", (url,)).fetchone()
+    posted_at, applicants = row if row else (None, None)
+    posting_age_days = hours_since(posted_at) / 24 if posted_at else None
+    stale = score.stale_score(
+        saved.source, hours_since(saved.checked_at), posting_age_days, applicants
+    )
+    return score.needs_check(stale)
+
+
+def fresh_or_check(
+    url: str, db: sqlite3.Connection, client: anthropic.Anthropic | None, allow_vision: bool
+) -> Result:
+    if needs_fresh_check(url, db):
+        return check(url, db, client, allow_vision)
+    saved = latest(db, url)
+    assert saved is not None
+    return saved
+
+
+def check_all(
+    db: sqlite3.Connection, client: anthropic.Anthropic | None, allow_vision: bool
+) -> None:
+    urls = [row[0] for row in db.execute("SELECT url FROM jobs ORDER BY url")]
+    checked = 0
+    for number, url in enumerate(urls, start=1):
+        if needs_fresh_check(url, db):
+            result = check(url, db, client, allow_vision)
+            checked += 1
+            print(f"[{number}/{len(urls)}] {result.status}: {url}")
+        else:
+            print(f"[{number}/{len(urls)}] fresh: {url}")
+    print(f"{checked} checked, {len(urls) - checked} fresh")
+
+
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Check whether one job is still open")
-    parser.add_argument("url")
+    parser = argparse.ArgumentParser(description="Check whether jobs are still open")
+    parser.add_argument("url", nargs="?")
+    parser.add_argument("--all", action="store_true")
     parser.add_argument("--no-vision", action="store_true")
     args = parser.parse_args(argv)
+    if args.all == (args.url is not None):
+        parser.error("give one url or --all")
     client = anthropic.Anthropic() if os.environ.get("ANTHROPIC_API_KEY") else None
-    result = check(args.url, connect(), client, allow_vision=not args.no_vision)
-    print(json.dumps(asdict(result), indent=2))
+    allow_vision = not args.no_vision
+    if args.all:
+        check_all(connect(), client, allow_vision)
+        return
+    print(json.dumps(asdict(check(args.url, connect(), client, allow_vision)), indent=2))
 
 
 if __name__ == "__main__":
