@@ -1,0 +1,274 @@
+Internships
+Courses
+OFFER
+Jobs
+Login / Register
+One time offer
+Sign up now to unlock
+FREE AI Career Guide worth ₹599
+Custom job alerts delivered to your inbox
+By signing up, you agree to our Terms and Conditions.
+Sign up with Google
+
+OR
+
+Sign up with Email
+Home  Jobs  Full Stack Development Jobs in Bangalore
+
+
+AI/ML Full-stack Engineer (GenAI, Python, React)
+Applications are closed for this job. Click here to browse more jobs.
+AI/ML Full-stack Engineer (GenAI, Python, React)
+TalentXO
+
+Bangalore
+
+START DATE
+Immediately
+CTC (ANNUAL)
+₹ 6,00,000 - 10,00,000
+EXPERIENCE
+1 year(s)
+APPLY BY
+29 Oct' 26
+Posted 3 weeks ago
+Job
+1000+ applicants
+Continue with Google
+About the job
+Key Responsibilities:
+
+1. Design, develop, and deploy AI-powered applications leveraging Large Language Models (LLMs) such as GPT, Claude, Gemini, and LLaMA.
+2. Create, optimize, test, and evaluate prompts to improve model performance, accuracy, and user experience.
+3. Develop and maintain full-stack applications using Python for backend services and React.js for frontend development.
+4. Integrate AI models and APIs into business applications and workflows.
+5. Build scalable cloud-native solutions on AWS or GCP.
+6. Analyze AI-generated outputs and continuously refine prompts, workflows, and system behavior.
+7. Implement best practices for model orchestration, prompt management, and LLM evaluation.
+8. Collaborate with product, engineering, and business teams to translate requirements into AI-driven solutions.
+9. Participate in rapid prototyping, experimentation, and deployment of new AI use cases.
+10. Ensure application reliability, performance, security, and scalability.
+Skill(s) required
+Artificial intelligence
+Generative AI Tools
+LLMOps
+Python
+React
+Earn certifications in these skills
+Learn Artificial intelligence
+Learn Generative AI Tools
+Learn LLMOps
+Learn Python
+Learn ReactJS
+
+Who can apply
+
+Only those candidates can apply who:
+
+1. have minimum 1 years of experience
+
+Other requirements
+
+1. Strong Forward Deployed/Solutions Engineer profile with an AI/LLM implementation focus.
+
+2. Experience: 2+ years of software development, including 1+ year of hands-on AI/GenAI/LLM projects.
+
+3. AI Development: Built AI/LLM features such as assistants, chatbots, copilots, or workflow automation using OpenAI, Gemini, Claude, Llama, or similar.
+
+4. Client-facing: Experience working with clients/end-users, gathering requirements and translating business needs into technical solutions.
+
+5. Backend: Strong Python + FastAPI/Flask/Django and REST API development.
+
+6. Frontend: Hands-on React, JavaScript, HTML/CSS with frontend-backend integration.
+
+7. GenAI: Strong Prompt Engineering, RAG, and LLM orchestration using LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, or equivalent.
+
+8. Core Tech: SQL, database design, and sound software architecture fundamentals.
+
+9. Impact: Resume must show measurable AI outcomes (hours saved, accuracy, ticket deflection, users onboarded, latency, etc.).
+
+10. Stability: 1+ year average tenure across last 3 roles; max 1 stint under 1 year in the last 3+ years.
+
+11. Education: Bachelor's in CS/Engineering/IT or related field.
+
+12. Resume Quality: AI-generated, templated, or keyword-stuffed resumes will not be considered; candidates must rewrite before submission.
+
+13. Preferred: Solutions Engineering, technical/implementation consulting, or enterprise integrations.
+
+14. Tech Plus: Vector DBs, LLM evals/observability, Docker & AWS/Azure/GCP.
+
+Salary
+
+Annual CTC: ₹ 6,00,000 - 10,00,000 /year
+
+Number of openings
+7
+About TalentXO
+Website 
+TalentXO is a recruitment-tech startup that combines the power of a network of 200+ (growing fast) talent partners and domain experts, and a super-intelligent platform to deliver on your most challenging hiring goals. We are building a super recruitment platform that understands the complexities of hiring top talent and can solve the problems of attracting candidates, checking company fitment, skill assessment, and more through our network of talent partners and domain experts. We are trusted by top companies-10X Talent for 10X Growth-Bajaj Finserv, Razorpay, Myntra, Directi, Byju's App, InMobi, Deloitte, Wipro, Nykaa, Pharmeasy, Delhivery, Meesho, and many more. TalentXO was established in 2016 and has grown organically with the blessing of our many happy clients. We are a bunch of talented and motivated folks and are excited to continue our innovation-driven growth story.
+Activity on Internshala
+Hiring since November 2025
+22 opportunities posted
+Closed for applications
+Looking for more such opportunities?
+Register now to access 10K+ openings posted daily!
+Sign up with Google
+Sign up with Email
+By signing up, you agree to our Terms and Conditions.
+Similar jobs you can apply to
+Actively hiring
+Full Stack Developer
+QNEXT AI
+
+Bangalore
+
+₹ 4,80,000 - 6,00,000 /year
+No experience required
+Fresher Job
+View details
+Actively hiring
+Full Stack Developer
+Honhr
+
+Chennai, Delhi, Kolkata, Mumbai, Bangalore
+
+₹ 4,80,000 /year
+No experience required
+Fresher Job
+View details
+Actively hiring
+Full Stack Developer
+Honhr
+
+Chennai, Delhi, Kolkata, Mumbai, Bangalore
+
+₹ 2,40,000 /year
+1 year(s)
+Job
+View details
+Frequently asked questions
+Q. What are the eligibility criteria for this job?
+
+Please check the "Who can apply" section above for the detailed eligibility criteria for this role.
+
+Q. What skills are required for this job?
+Q. How much experience is required for the AI/ML Full-stack Engineer (GenAI, Python, React) job at TalentXO?
+Q. What is the salary for the AI/ML Full-stack Engineer (GenAI, Python, React) job at TalentXO?
+Q. How many openings are there for this job?
+Q. What is the last date to apply for the AI/ML Full-stack Engineer (GenAI, Python, React) job at TalentXO?
+Q. How do I apply for this job?
+Internship by Places
+Internship in Bangalore
+Internship in Delhi
+Internships in Hyderabad
+Internship in Mumbai
+Internship in Chennai
+Internship in Pune
+Internship in Kolkata
+Internship in Gurgaon
+Work From Home Internships
+View all internship
+Internship by Stream
+Computer Science Internship
+Electronics Internship
+Mechanical Internship
+Civil Internship
+Marketing Internship
+Chemical Internship
+Finance Internship
+View all internship
+Jobs by Places
+Jobs in Bangalore
+Jobs in Delhi
+Jobs in Hyderabad
+Jobs in Gurgaon
+Jobs in Kolkata
+Jobs in Mumbai
+Jobs in Pune
+Jobs in Chennai
+Jobs in Noida
+View all jobs
+Jobs by Type
+Data Entry jobs
+Content writing jobs
+Digital Marketing jobs
+Data Science jobs
+Cyber Security jobs
+Pharma jobs
+Teaching jobs
+HR jobs
+MBA jobs
+View all jobs
+Fresher Jobs by Places
+Fresher Jobs in Bangalore
+Fresher Jobs in Delhi
+Fresher Jobs in Hyderabad
+Fresher Jobs in Chennai
+Fresher Jobs in Pune
+Fresher Jobs in Mumbai
+Fresher Jobs in Noida
+Fresher Jobs in Kolkata
+Fresher Jobs in Gurgaon
+View all fresher jobs
+Fresher Jobs by Type
+MBA Fresher Job
+HR Fresher Job
+Civil Fresher Job
+Digital Marketing Fresher Job
+Business Analyst Fresher Job
+Finance Fresher Job
+Accounts Fresher Job
+JAVA Fresher Job
+Software Testing Fresher Job
+View all fresher jobs
+Placement Assistance Courses
+Digital Marketing
+Data Science
+Human Resource Management
+UI/UX Design
+Artificial Intelligence & Machine Learning
+Full Stack Development
+View all courses
+Certification Courses OFFER
+Artificial Intelligence & Machine Learning
+Full Stack Web Development with AI
+Programming in Python with AI
+Digital Marketing with AI
+Machine learning with AI
+Advanced Excel with AI
+AutoCAD with AI
+Data Science with AI
+Programming in C and C++ with AI
+View all courses
+About us
+We're hiring
+Hire interns for your company
+Post a Job
+Competitions
+Team Diary
+Blog
+Our Services
+Free Job Alerts
+Job-Search
+Terms & Conditions
+Privacy
+Contact us
+Annual Returns
+Grievance Redressal
+Resume Maker
+Sitemap
+College TPO registration
+List of Companies
+Mock Interviews
+Jobs for Women
+   
+JOIN OUR CHANNEL TO GET EXCITING OPPORTUNITIES
+Internships
+Fresher Jobs
+© Copyright 2026 Internshala
+(Scholiverse Educare Private Limited)
+Home
+Internships
+Jobs
+Certification Courses
+Placement Assistance Courses

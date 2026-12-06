@@ -1,0 +1,176 @@
+SEARCH JOBS
+LOGIN
+SIGNUP
+EMPLOYERS
+Chevron at a Glance
+Founding year
+1879
+Company size
+More than 1000 employees
+Location
+
+Texas
+United States
+
+ Industry
+Oil & Gas
+Chevron on the web
+
+University Hire - Software Engineer - Full Time
+at Chevron
+Bangalore
+1-5 Years
+Apply now
+ This job is no longer accepting applications
+ Job Description
+
+Function: Software Engineering → Full-Stack Development, Other Software Development, Software Testing / QA / SDET
+
+Angular
+Ansible
+Azure
+Azure DevOps
+C#
+C++
+Git
++3 more
+Gitflow
+Java
+Python
+
+About the position:
+
+
+
+
+Software engineering is one of five job families within Information Technology. Roles within this job family are responsible for:
+
+Providing technical expertise in the development of business cases, analysis, workflows and requirements to implement or improve IT solutions
+Development, testing, deploying, administering, configuring, operating, and supporting the lifecycle of software systems and environments.
+
+
+
+
+Chevron ENGINE supports global operations, and work hours are aligned to business needs. Standard working hours are 8:00 AM to 5:00 PM or 1:30 PM to 10:30 PM, Monday to Friday. These may evolve based on operational or business requirements.
+
+
+
+
+Key Responsibilities:
+
+We are looking for motivated individuals to deliver innovative digital solutions through design, development, deployment, and support. You will work on key projects and digital innovation initiatives following agile principles, collaborating with product teams to develop reusable software components and services.
+Successful candidates will develop digital solutions according to best practices and utilize standard tools to ensure quality and maintenance, excelling in modularity, scalability, observability, and integration.
+Hands-on coding to deliver functional, innovative software solutions
+Utilize CI/CD tooling to deploy software and iterate on solutions
+Design and develop data integration and data management practices and tools
+Maintain working knowledge of the latest tools and practices for continuous integration, unit tests, static and dynamic profiling, code coverage, code analysis, and automated tests
+Frequently work with global teams across time zones and provide support to applications/solutions
+Hands-on development for integrating existing solutions with enterprise ecosystem (e.g., API development, Azure Data Factory)
+Understand technical requirements to maintain and support applications
+Deploy, configure, support and enhance vendor software packages
+
+
+
+
+Required Qualifications:
+
+Bachelor's or master's degree in computer science, Computer Engineering, Management Information Systems, Electrical Engineering, Petroleum Engineering, or related fields or equivalent experience
+Must be currently enrolled in a four-year college or university and classified as a senior or graduate student with anticipation of receiving a bachelor's or master's degree by June 2027; OR college graduates with less than two years' experience since receiving a degree
+Must provide a current, unofficial transcript with online resume (as proof of good academic standing) when applying for this position to be considered
+Experience building solutions in one of the following: C#, C++, Angular, Node.js, SQL, Ansible, R, Java, Python
+Strong familiarity with Gitflow and source control management methodologies
+Experience with software development lifecycle (plan, design, develop, test, release, maintain and support, decommission)
+Hands-on experience with Azure Cloud, Service Now, Ansible, and Azure DevOps is preferred
+Experience working on agile teams, utilizing methodologies such as SAFe, Scrum, Kanban is preferred
+Strong written and verbal communication skills are preferred
+Demonstrated business negotiation skills, influence, conflict resolution, and resolving technical stalemates are preferred
+Applicants must be legally authorized to work in India as a citizen of India or Overseas Citizen of India (OCI). Candidates must have the legal rights to work in India without the need for visa sponsorship
+ About Chevron
+
+The Chevron Engineering and Innovation Excellence Center (ENGINE) in Bengaluru, India, brings together the resources and expertise of the Chevron global network with talent in India to enhance agility and technological innovation to optimize solutions for the world's current and future energy challenges. As one of the leading energy providers worldwide, Chevron is involved in the production of crude oil and natural gas, the manufacturing of transportation fuels, lubricants, petrochemicals, and additives, and the development of enabling technologies.
+
+
+
+
+Chevron's vision is to be the global energy company most admired for its people, partnerships, and performance. With a clear purpose to develop affordable, reliable, ever-cleaner energy that enables human progress, we believe human ingenuity has the power to solve any challenge and overcome any obstacle. Meeting the world's growing energy needs requires the pursuit of innovations and advancements that deliver a better future for all.
+
+ Chevron's Office and Product Photos
+ Chevron's Tech Stack
+Power BI
+ Why Explore a Career at Chevron
+
+Join a workplace where innovation, collaboration, and safety are at the core of how we work. Have the opportunity to take part in world-leading energy projects, advance your professional development, and expand your career within an inclusive and collaborative workplace.
+
+
+
+
+We learn from and respect the cultures in which we operate. We have an inclusive work experience that values uniqueness and diversity. Chevron's compensation and benefits programs are designed to be competitive within local labor markets and to meet the needs of employees wherever they live.
+
+
+
+
+ Benefits at Chevron
+
+Educational assistance • Scholarship for employee's children • Service award • Support your health • Well-being • Work-life balance • Social bonus • Vacation allowance • Family allowance • Life and disability insurance
+
+Posted by
+Chevron
+Your InstaMatch score
+
+Log in to see your InstaMatch score
+
+Similar jobs
+Full - Stack Engineer
+Akrys.ai
+Bangalore
+Teaching & Software Engineering Intern (Internship)
+AlgoUniversity
+Bangalore
+AI Software Engineer
+Delta
+Bangalore
+Software Development Engineer
+Delta Air Lines
+Bangalore
+Software Development Engineer
+Delta Air Lines
+Bangalore
+Software Development Engineer - Onboard Services
+Delta Air Lines
+Bangalore
+Full - Stack Developer
+Kenvue
+Bangalore
+Full Stack Engineer
+Uber
+Bangalore
+Software Engineer II
+Disney India
+Bangalore
+Backend Engineer - AI
+Task Harmony
+Bangalore
+Related job searches
+Software Testing / QA / SDET jobs
+For candidates
+Search Jobs
+Workscape
+Explore jobs
+Jobs by title
+Jobs by skill
+Jobs by company
+Jobs by location
+For employers
+Post Your Jobs
+Academy
+Success Stories
+Resources
+Instahyre
+Careers
+Terms Of Service
+Privacy Policy
+Connect
+Help Center
+Contact Us
+
+© 2026 Instahyre. All rights reserved.

@@ -1,0 +1,206 @@
+SEARCH JOBS
+LOGIN
+SIGNUP
+EMPLOYERS
+MindInventory at a Glance
+Founding year
+2011
+Company size
+200 - 500 employees
+Location
+
+Ahmedabad
+Gujarat
+
+ Industry
+Computer Software / IT / Internet
+Employee Reviews
+Overall
+3.9
+Work-Life Balance
+3.7
+Salary and Benefits
+3.7
+Company Culture
+3.9
+Career Growth
+3.8
+Diversity and Inclusion
+3.8
+Will Recommend to Friends
+3.9
+MindInventory on the web
+
+Python Engineer
+at MindInventory
+Ahmedabad
+3-7 Years
+Apply now
+ Job Description
+
+Function: Software Engineering → Backend Development, Full-Stack Development, Other Software Development
+
+Backend
+Django
+FastAPI
+Python
+
+Requirements:
+
+3+ years of hands-on experience in Python development, with strong expertise in backend application development.
+Excellent verbal and written English communication skills, with the ability to clearly explain technical concepts and interact with clients and team members.
+Strong proficiency in Core Python, including OOPs, data structures, algorithms, exception handling, decorators, generators, and asynchronous programming.
+Hands-on experience with FastAPI and Django frameworks, with a strong preference for FastAPI expertise.
+Strong understanding of RESTful API development, API design principles, request/response lifecycle, data validation, and authentication mechanisms (JWT/OAuth2).
+Experience in developing scalable, secure, and high-performance backend applications and microservices.
+Strong knowledge of SQL databases such as PostgreSQL/MySQL, including database design, indexing, query optimization, and transaction management.
+Hands-on experience with NoSQL databases such as MongoDB or Firestore.
+Experience with asynchronous programming, concurrency, and background task processing using Python.
+Familiarity with ORM tools such as SQLAlchemy, Django ORM, or SQLModel.
+Experience with Git, GitHub/Bitbucket, branching strategies, pull requests, and code reviews.
+Good understanding of software development best practices, clean code principles, design patterns, and unit testing (Pytest/Unittest).
+Experience with debugging, troubleshooting, profiling, and application performance optimization.
+Hands-on experience with Docker, containerization, and basic CI/CD pipelines.
+Understanding of cloud platforms such as GCP or AWS, including application deployment, storage, logging, and monitoring.
+Experience with Redis for caching, session management, or background task processing.
+Familiarity with message brokers and event-driven architecture such as Kafka, RabbitMQ, or Google Pub/Sub.
+Understanding of microservices architecture and distributed systems.
+
+
+
+
+Responsibilities:
+
+Design, develop, test, and maintain scalable backend applications using Python, FastAPI, and Django.
+Build robust, reusable, and high-performance REST APIs with proper authentication, authorization, validation, and error handling.
+Develop and maintain backend services and microservices following industry-standard architecture and coding practices.
+Design, implement, and optimize database schemas, queries, and data access layers for SQL and NoSQL databases.
+Implement asynchronous operations, background tasks, and efficient API processing to improve application performance.
+Integrate third-party APIs, external services, and multiple data sources.
+Identify and resolve performance bottlenecks, technical issues, and application bugs.
+Write clean, maintainable, reusable, and well-documented code with appropriate unit and integration test coverage.
+Collaborate with frontend developers, project managers, QA engineers, and other stakeholders to understand requirements and deliver effective technical solutions.
+Participate in code reviews, technical discussions, architecture decisions, and knowledge-sharing sessions.
+Work with cloud environments (GCP/AWS) for application deployment, infrastructure integration, logging, and monitoring.
+Ensure application security, scalability, reliability, and maintainability.
+Contribute to continuous improvement of development processes, coding standards, and engineering best practices.
+
+
+
+
+Nice to have:
+
+Experience with Google Cloud Platform (GCP), particularly BigQuery, Dataflow (Apache Beam), Cloud Functions, and Vertex AI.
+Exposure to data engineering concepts, data pipelines, and ETL workflows.
+Basic experience with Pandas and NumPy for data manipulation and processing.
+Familiarity with Elasticsearch or OpenSearch.
+Understanding of AI/ML integrations, LLM APIs, and Generative AI application development.
+Exposure to cloud-native architecture, Kubernetes, and advanced CI/CD practices.
+ About MindInventory
+
+We are a software development company specialising in integrating AI, machine learning, data, and cloud technologies to build innovative and scalable digital solutions. Our expertise lies in crafting custom software that leverages the power of AI to help businesses achieve efficiency and growth. At MindInventory, we don't just build digital solutions - we blend passion, innovation, and culture into everything we do. This is our anthem. Our vibe. Our identity.
+
+
+
+
+We envision a continuously evolving world, where businesses thrive, and individuals achieve their dreams with the support of our seamless digital solutions. At MindInventory, our values are the foundation of everything we do. They guide our mission to deliver cutting-edge digital solutions while building trust, driving innovation, and exceeding client expectations. We thrive with a mission to empower businesses of all sizes with excellent digital product solutions that fuel growth, optimise operations, and enhance customer experiences.
+
+ MindInventory's Office and Product Photos
+ MindInventory's Tech Stack
+Docker
+MLflow
+Git
+CI / CD
+AWS
+Azure
+Or GCP
+HTML
+CSS
+Python
+MongoDB
+Firestore
+Express.js
+React.js
+Node.js
+Hubspot
+Zoho CRM
+Salesforce
+ Why Explore a Career at MindInventory
+
+Career growth and learning are essential components of a successful professional life. MindInventory provides the opportunity to gain new skills, stay current on industry trends, and develop the knowledge and experience to stay competitive in the job market. At MI, we are committed to helping our members grow their careers and learn new skills. We provide a wide range of resources to help you stay ahead of the curve, from courses, certifications, and webinars to tutorials and toolkits.
+
+
+
+
+Our career experts provide guidance and advice to help you move up the career ladder and make the most of your potential. We also offer a variety of job search tools and career networks that help you stay connected to potential opportunities and employers. Our powerful search engine helps you find the right job, while our LinkedIn ProFinder and Recruiter tools help you get noticed and get hired.
+
+
+
+
+We also offer mentorship programmes and job search support to help you get the most out of your job search. Our goal is to help you achieve your career goals quickly and efficiently. No matter what level of experience or position you hold, we can help you reach your goals and move forward in your career!
+
+ Benefits at MindInventory
+
+Maternity and paternity leaves • Relocation reimbursement • Family health insurance • Free meals • Flexible working hours • Company wellness days • 5 days working per week • Dedicated pantry area • International exposures
+
+Posted by Smit Thakkar
+Associate Recruiter at MindInventory
+Your InstaMatch score
+
+Log in to see your InstaMatch score
+
+Similar jobs
+Fullstack Engineer - Python
+SCIKIQ
+Gurgaon
+Python Developer
+Accenture
+Bangalore, Hyderabad, Kolkata
+Software Development Engineer in Test
+Key0
+Ahmedabad
+Senior Full Stack Developer
+Vowels of the People Association
+Pune
+Backend Engineer - Python
+Northstar Quant
+Mumbai
+Backend Engineer - Python
+Northstar Quant
+Mumbai
+Software Engineer - Python + Docker
+Turing
+Work From Home
+Backend Engineer
+Wipro
+Bangalore
+Backend Engineer
+HDFC Credila Financial Services
+Bangalore
+Python Developer
+Ottimate
+Bangalore, Chennai, Work From Home
+Related job searches
+Python Engineer jobs
+For candidates
+Search Jobs
+Workscape
+Explore jobs
+Jobs by title
+Jobs by skill
+Jobs by company
+Jobs by location
+For employers
+Post Your Jobs
+Academy
+Success Stories
+Resources
+Instahyre
+Careers
+Terms Of Service
+Privacy Policy
+Connect
+Help Center
+Contact Us
+
+© 2026 Instahyre. All rights reserved.
