@@ -210,6 +210,10 @@ def check_all(
     print(f"{checked} checked, {len(urls) - checked} fresh")
 
 
+def make_client() -> anthropic.Anthropic | None:
+    return anthropic.Anthropic() if os.environ.get("ANTHROPIC_API_KEY") else None
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Check whether jobs are still open")
     parser.add_argument("url", nargs="?")
@@ -218,7 +222,7 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     if args.all == (args.url is not None):
         parser.error("give one url or --all")
-    client = anthropic.Anthropic() if os.environ.get("ANTHROPIC_API_KEY") else None
+    client = make_client()
     allow_vision = not args.no_vision
     if args.all:
         check_all(connect(), client, allow_vision)
