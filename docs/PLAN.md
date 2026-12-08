@@ -151,7 +151,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
 
 ## Phase 3: Demo and ship
 
-- [ ] **API**: `app.py` with `/search`, `/stats`, `/check`, `/jobs/status` and static files, as specified in `docs/ARCHITECTURE.md`
+- [x] **API**: `app.py` with `/search`, `/stats`, `/check`, `/jobs/status` and static files, as specified in `docs/ARCHITECTURE.md`
   - Touches: `stale_check/app.py`, `tests/test_app.py`
   - Builds on: Staleness score, Labels and eval
   - Done when (FastAPI `TestClient`, fake `check`):
@@ -162,7 +162,7 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - `POST /jobs/status` maps closed → `not_accepting: true`, open → `false`, unknown → `null`, with `evidence_url` `/shots/<file>.jpg`; 51 jobs → 400
   - Not in this feature: the HTML page
 
-- [ ] **Demo page**: `web/index.html`, one file, no framework
+- [x] **Demo page**: `web/index.html`, one file, no framework
   - Touches: `web/index.html`, `tests/test_app.py`
   - Builds on: API
   - Done when:
@@ -174,19 +174,21 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - `GET /` returns the page (test)
   - Not in this feature: deployment
 
-- [ ] **Dockerfile and README**
+- [x] **Dockerfile and README**
   - Touches: `Dockerfile`, `README.md`
   - Builds on: Demo page
   - Done when:
     - `Dockerfile` starts `FROM mcr.microsoft.com/playwright/python:v1.65.3-noble` (matching the pinned `playwright`), installs with `uv sync --locked --no-dev`, copies `data/`, and runs `uvicorn stale_check.app:app --host 0.0.0.0 --port 7860`
-    - The README has the Hugging Face front matter (`sdk: docker`, `app_port: 7860`) at the top, the 5 of 20 table, the pipeline diagram, the eval table from `data/eval.json`, the cost per check, "Drop-in: `POST /jobs/status` returns `not_accepting`", the limits (Indeed, Wellfound and LinkedIn throttling give unknown), next steps (ATS APIs, fitting the rates from data), and credits (career-ops `liveness-api.mjs`, JobNavigator `still_open.py`, python-jobspy, all MIT)
+    - The README has the Hugging Face front matter (`sdk: docker`, `app_port: 7860`) at the top, the 5 of 20 table, the pipeline diagram, the cost per check, "Drop-in: `POST /jobs/status` returns `not_accepting`", the limits (Indeed, Wellfound and LinkedIn throttling give unknown), next steps (ATS APIs, fitting the rates from data), and credits (career-ops `liveness-api.mjs`, JobNavigator `still_open.py`, python-jobspy, all MIT)
   - Not in this feature: creating the Space
 
-- [ ] **Deploy** (needs a person): Sarthak picks the Hugging Face account, creates the Space and adds `ANTHROPIC_API_KEY` as its secret. The agent only prepares the commands and never creates the account, Space or repo itself
-  - Done when: the Space URL works in a clean browser; search works; "check any URL" works on one LinkedIn, one Instahyre and one Unstop link; screenshots load
+- [ ] **Deploy** (needs a person): Sarthak pushes the repo to GitHub and creates a Render web service from it (Docker runtime, Free plan), with `PORT=7860` and the secret `ANTHROPIC_API_KEY` in its environment. The service is temporary and can be deleted later. The agent only prepares the steps and never creates the account, service or repo itself
+  - Hugging Face was dropped: Docker Spaces now need a PRO subscription (402 Payment Required on create)
+  - Render Free limits: 512 MB RAM, 0.1 CPU, sleeps after 15 min idle and takes about a minute to wake, and the filesystem resets on every spin-down, so checks made on the demo don't persist
+  - Done when: the `onrender.com` URL works in a clean browser; search works; "check any URL" works on one LinkedIn, one Instahyre and one Unstop link; screenshots load
 
-**Gate:** `uv run poe check` passes. `uv run uvicorn stale_check.app:app --port 8000` answers `GET /search?q=intern` with at least one job, and `POST /jobs/status` with a known closed pick returns `not_accepting: true`. Docker isn't installed on this machine, so the image build and the Space check need Sarthak.
+**Gate:** `uv run poe check` passes. `uv run uvicorn stale_check.app:app --port 8000` answers `GET /search?q=intern` with at least one job, and `POST /jobs/status` with a known closed pick returns `not_accepting: true`. Docker isn't installed on this machine, so the image build and the Render check need Sarthak.
 
 ## Open questions
 
-- Which Hugging Face account hosts the Space? Ask before the Deploy feature.
+None.

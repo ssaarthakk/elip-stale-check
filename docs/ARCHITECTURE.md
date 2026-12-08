@@ -5,7 +5,7 @@
 - Python 3.12, managed with uv (default). Dependencies are pinned in `pyproject.toml` and `uv.lock`.
 - Approved runtime dependencies: `playwright`, `httpx`, `anthropic`, `fastapi`, `uvicorn`, and `sqlite3` from the standard library. Nothing else without asking.
 - Dev tools (default): ruff (format and lint), mypy (strict), vulture (unused code), pytest, poethepoet (tasks).
-- Hosting: a Hugging Face Space running the Docker image (`mcr.microsoft.com/playwright/python`), port 7860.
+- Hosting: a Render Free web service running the Docker image (`mcr.microsoft.com/playwright/python`) from the GitHub repo, port 7860 (`PORT=7860` in its environment).
 - First-time setup also needs `uv run playwright install chromium`.
 
 ## Folder layout
@@ -21,6 +21,7 @@ stale_check/
 web/index.html one page, no framework, no build step
 scripts/audit.py, scripts/seed.py, scripts/eval.py
 data/audit_picks.csv, data/labels.csv, data/jobs.db, data/shots/*.jpg, data/eval.json
+Dockerfile   playwright base image, uv sync --locked --no-dev, runs as user 1000, who owns data/
 tests/ with tests/fixtures/ (saved pages and API bodies) and tests/conftest.py
 ```
 
@@ -204,9 +205,10 @@ Eval covers only seeded jobs (`elip_pick = 0`) that have a check and a label. Th
 
 ### HTTP API (`app.py`)
 
-- `GET /` serves `web/index.html`. `GET /shots/<file>` serves `data/shots/`.
+- `create_app(data_dir, client)` builds the app; `app = create_app(Path("data"), check.make_client())` is what uvicorn runs. Every request opens its own SQLite connection (the endpoints run in a thread pool). Request bodies are dataclasses.
+- `GET /shots/<file>` serves `data/shots/`. `GET /` serves `web/` (so `web/index.html`), mounted last so the API routes win.
 - `GET /search?q=<words>` returns at most 50 jobs. Every word must match the title, company or location (case-insensitive `LIKE`). An empty query returns the Elip picks first, then the newest jobs. Each item is `{url, source, title, company, location, posted_at, elip_pick, aggregator_badge: "Live (estimated)", verdict: {status, reason, confidence, checked_at, screenshot_url} | null}`.
-- `GET /stats` returns `data/eval.json` plus `{picks, picks_closed}` counted from `elip_pick` jobs.
+- `GET /stats` returns `data/eval.json` plus `{picks, picks_closed}` counted from `elip_pick` jobs (each with its latest check). A missing `eval.json` is a 500: run `python -m scripts.eval` first.
 - `POST /check {"url": "..."}` returns the `Result` as JSON. It always runs a fresh check.
   - A non-public or non-http URL → 400 `{"error": "url not allowed"}`.
   - The 6th check from one client IP within 60 s → 429 `{"error": "too many checks, try again in a minute"}`. Client IP is the first `X-Forwarded-For` value, else `request.client.host`.
@@ -218,5 +220,5 @@ Eval covers only seeded jobs (`elip_pick = 0`) that have a check and a label. Th
                      "checked_at": "2026-12-08T10:00:00Z", "evidence_url": "/shots/ab12cd34ef56ab78.jpg"}}
 ```
 
-  `not_accepting` is `true` for closed, `false` for open, and `null` for unknown. Fresh checks count against the same per-IP limit; past it, a job returns `null` with reason "not checked: rate limit".
+  `not_accepting` is `true` for closed, `false` for open, and `null` for unknown. Fresh checks count against the same per-IP limit; past it, a job returns `null` with reason "not checked: rate limit". A non-public `apply_url` returns `null` with reason "url not allowed". Saved results that are still fresh never count against the limit.
 - Endpoints are plain `def` functions, so FastAPI runs them in its thread pool and the sync Playwright API works.
