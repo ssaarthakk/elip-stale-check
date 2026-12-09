@@ -5,7 +5,7 @@
 - Python 3.12, managed with uv (default). Dependencies are pinned in `pyproject.toml` and `uv.lock`.
 - Approved runtime dependencies: `playwright`, `httpx`, `anthropic`, `fastapi`, `uvicorn`, and `sqlite3` from the standard library. Nothing else without asking.
 - Dev tools (default): ruff (format and lint), mypy (strict), vulture (unused code), pytest, poethepoet (tasks).
-- Hosting: a Render Free web service running the Docker image (`mcr.microsoft.com/playwright/python`) from the GitHub repo, port 7860 (`PORT=7860` in its environment).
+- Hosting: a Docker Compose project on a home server: the app image (`mcr.microsoft.com/playwright/python`) on port 7860 with no host ports, and `cloudflared` serving it at `https://elip.ssaarthakk.me` through a Cloudflare Tunnel.
 - First-time setup also needs `uv run playwright install chromium`.
 
 ## Folder layout
@@ -17,8 +17,8 @@ stale_check/
   vision.py    ask(page, client) -> Verdict + token usage (Claude Haiku)
   score.py     stale_score(); needs_check()
   check.py     check(); fresh_or_check(); check_all(); SQLite helpers; CLI
-  app.py       FastAPI: /search, /stats, /check, /jobs/status, static files
-web/index.html one page, no framework, no build step
+  app.py       FastAPI: /stats, /check, /jobs/status, static files
+web/index.html one page, no framework, no build step: the headline, the closed picks, "Try one" examples and the check box
 scripts/audit.py, scripts/seed.py, scripts/eval.py
 data/audit_picks.csv, data/labels.csv, data/jobs.db, data/shots/*.jpg, data/eval.json
 Dockerfile   playwright base image, uv sync --locked --no-dev, runs as user 1000, who owns data/
@@ -188,7 +188,7 @@ CREATE TABLE IF NOT EXISTS checks (
 
 ### Labels and eval (`scripts/eval.py`)
 
-Eval covers only seeded jobs (`elip_pick = 0`) that have a check and a label. The Elip picks are reported apart (`picks`, `picks_closed` in `/stats`), so hand-picked closed jobs don't inflate the stale share. Each job counts once, with its latest check.
+Eval covers only seeded jobs (`elip_pick = 0`) that have a check and a label. The Elip picks are reported apart (in `/stats`, which does not read `eval.json`), so hand-picked closed jobs don't inflate the stale share. Each job counts once, with its latest check.
 
 - `python -m scripts.eval --export` writes `data/labels.csv` with `url,title,company,screenshot,label` for every seeded job that has a check. `label` is empty and the checker's verdict is never written, so the labels stay unbiased. It refuses to overwrite an existing file, so hand-filled labels are never lost: move the old file first.
 - Sarthak fills `label` with `open` or `closed` from the screenshot and the live page. Blank means skip and leaves the job's label as it is. Any other label, or a url not in `jobs`, raises `ValueError`.
@@ -207,8 +207,16 @@ Eval covers only seeded jobs (`elip_pick = 0`) that have a check and a label. Th
 
 - `create_app(data_dir, client)` builds the app; `app = create_app(Path("data"), check.make_client())` is what uvicorn runs. Every request opens its own SQLite connection (the endpoints run in a thread pool). Request bodies are dataclasses.
 - `GET /shots/<file>` serves `data/shots/`. `GET /` serves `web/` (so `web/index.html`), mounted last so the API routes win.
-- `GET /search?q=<words>` returns at most 50 jobs. Every word must match the title, company or location (case-insensitive `LIKE`). An empty query returns the Elip picks first, then the newest jobs. Each item is `{url, source, title, company, location, posted_at, elip_pick, aggregator_badge: "Live (estimated)", verdict: {status, reason, confidence, checked_at, screenshot_url} | null}`.
-- `GET /stats` returns `data/eval.json` plus `{picks, picks_closed}` counted from `elip_pick` jobs (each with its latest check). A missing `eval.json` is a 500: run `python -m scripts.eval` first.
+- `GET /stats` counts the `elip_pick` jobs from their `label` and their latest check. It does not read `data/eval.json`. `marked_closed` splits the labelled-closed picks the checker marked closed by the step that decided. `closed_picks` lists the labelled-closed picks by company, with `status`, `reason` and `screenshot_url` from the latest check (all `null` when never checked).
+
+```json
+{"picks": 20, "labelled_closed": 9, "marked_closed": {"api": 2, "page": 6, "vision": 0},
+ "left_unknown": 1, "labelled_open": 11, "open_marked_closed": 0,
+ "closed_picks": [{"company": "Agoda", "source": "unstop", "status": "closed",
+                   "reason": "registration finished", "screenshot_url": "/shots/dd37dbc4a192e7eb.jpg"}]}
+```
+
+- The page builds its headline from `/stats`. A step with 0 jobs is left out of the sentence. An unknown pick is named by its source and reason, with "rate limited (429)" shortened to "rate limit". A check result names the steps "1. Job board API", "2. Page rules" and "3. AI vision (Claude Haiku)" and marks the one that decided. The "Try one" buttons check an Unstop job (the API decides), an Instahyre job (the page rules decide) and `https://careers.zerodha.com/` (the rules can't decide, so vision does).
 - `POST /check {"url": "..."}` returns the `Result` as JSON. It always runs a fresh check.
   - A non-public or non-http URL → 400 `{"error": "url not allowed"}`.
   - The 6th check from one client IP within 60 s → 429 `{"error": "too many checks, try again in a minute"}`. Client IP is the first `X-Forwarded-For` value, else `request.client.host`.

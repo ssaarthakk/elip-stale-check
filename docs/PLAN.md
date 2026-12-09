@@ -182,12 +182,25 @@ Background (read-only): `C:\NoCodeHere\job-hunt\data\elip_audit\notes.md` and `e
     - The README has the Hugging Face front matter (`sdk: docker`, `app_port: 7860`) at the top, the 5 of 20 table, the pipeline diagram, the cost per check, "Drop-in: `POST /jobs/status` returns `not_accepting`", the limits (Indeed, Wellfound and LinkedIn throttling give unknown), next steps (ATS APIs, fitting the rates from data), and credits (career-ops `liveness-api.mjs`, JobNavigator `still_open.py`, python-jobspy, all MIT)
   - Not in this feature: creating the Space
 
-- [ ] **Deploy** (needs a person): Sarthak pushes the repo to GitHub and creates a Render web service from it (Docker runtime, Free plan), with `PORT=7860` and the secret `ANTHROPIC_API_KEY` in its environment. The service is temporary and can be deleted later. The agent only prepares the steps and never creates the account, service or repo itself
-  - Hugging Face was dropped: Docker Spaces now need a PRO subscription (402 Payment Required on create)
-  - Render Free limits: 512 MB RAM, 0.1 CPU, sleeps after 15 min idle and takes about a minute to wake, and the filesystem resets on every spin-down, so checks made on the demo don't persist
-  - Done when: the `onrender.com` URL works in a clean browser; search works; "check any URL" works on one LinkedIn, one Instahyre and one Unstop link; screenshots load
+- [x] **Simple demo page**: replace the page with one headline, the closed picks, "Try one" examples and the check box
+  - Touches: `web/index.html`, `stale_check/app.py`, `tests/test_app.py`, `docs/ARCHITECTURE.md`, `README.md` (only where it describes the page)
+  - Builds on: Demo page
+  - Done when:
+    - `GET /stats` no longer reads `data/eval.json` and works when it is missing. From each `elip_pick` job's `label` and latest check it returns: picks, picks labelled closed, labelled-closed picks the checker marked closed (split by the step that decided: api, page, vision), labelled-closed picks left unknown, and labelled-open picks marked closed. Tested on an in-memory db with known numbers
+    - The headline is built from `/stats`, never typed into the page. With today's `data/jobs.db` it reads: "Elip showed 9 closed jobs as live. This checker marked 8 of them closed: 2 by the job board's API, 6 by reading the page. 1 stayed unknown (LinkedIn rate limit). It marked none of the 11 open picks closed." A line under it says Claude Haiku reads the screenshot only when the API and the page rules can't decide. A step with 0 jobs is left out of the sentence
+    - Below the headline, a list of the labelled-closed picks only: company, source, the checker's verdict badge, its reason and a screenshot thumbnail that opens full size
+    - A "Try one" row of 3 buttons fills the check box and runs the check: an Unstop job (decided by the API), a LinkedIn or Instahyre job (decided by the page rules), and a company careers page the rules can't decide, so vision decides. The third URL is a real page for which `uv run python -m stale_check.check <url> --no-vision` returns unknown "undecided, vision skipped"; record that run's output in the summary
+    - A check result lists its steps with plain names, "1. Job board API", "2. Page rules", "3. AI vision (Claude Haiku)", each with its outcome and ms, and marks the step that decided
+    - The search box, the job list and the stats panel are gone, and so is any code, route or test that only they used
+    - Loading and error states stay: skeleton rows while a check runs, the API's `error` text on failure
+  - Not in this feature: seeding more jobs, labels, deployment
 
-**Gate:** `uv run poe check` passes. `uv run uvicorn stale_check.app:app --port 8000` answers `GET /search?q=intern` with at least one job, and `POST /jobs/status` with a known closed pick returns `not_accepting: true`. Docker isn't installed on this machine, so the image build and the Render check need Sarthak.
+- [ ] **Deploy** (needs a person): the demo runs on Sarthak's home server `surface` as one Docker Compose project, `elip-demo` in `~/elip-demo`, reached at `https://elip.ssaarthakk.me` through a Cloudflare Tunnel. Sarthak creates the tunnel and its public hostname (`http://app:7860`) and writes `~/elip-demo/.env` with `ANTHROPIC_API_KEY` (capped monthly spend) and `TUNNEL_TOKEN`; the agent never reads that file. The agent copies the committed code over SSH, writes `compose.yaml` (`app` built from the Dockerfile with a 2 GB memory cap and no host ports, `tunnel` running `cloudflared`) and starts it
+  - Removal: `cd ~/elip-demo && docker compose down --rmi all --volumes && cd ~ && rm -rf ~/elip-demo`, then delete the tunnel and its DNS record in Cloudflare
+  - Dropped hosts: Hugging Face Docker Spaces need a PRO subscription (402 Payment Required); Render Free (512 MB) crashed on live checks with Chromium
+  - Done when: `https://elip.ssaarthakk.me` works in a clean browser; the headline and closed picks show; each "Try one" button works, and the vision one is decided by step 3; screenshots load
+
+**Gate:** `uv run poe check` passes. `uv run uvicorn stale_check.app:app --port 8000` answers `GET /stats` with the pick counts, and `POST /jobs/status` with a known closed pick returns `not_accepting: true`. Docker isn't installed on this machine, so the image build runs on `surface`.
 
 ## Open questions
 

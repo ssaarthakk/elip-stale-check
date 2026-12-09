@@ -69,7 +69,7 @@ uv run poe check
 
 `check` runs the format check, ruff, mypy, vulture and pytest.
 
-The Docker image uses the Playwright Python base image, which already has Chromium. It serves the demo on port 7860. The demo runs as a Render web service built from this Dockerfile, with `PORT=7860` set in its environment. Add `ANTHROPIC_API_KEY` as a secret there to turn on the Haiku fallback.
+The Docker image uses the Playwright Python base image, which already has Chromium. It serves the demo on port 7860. Set `ANTHROPIC_API_KEY` in the container's environment to turn on the Haiku fallback.
 
 ## Limits
 
