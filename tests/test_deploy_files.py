@@ -29,18 +29,16 @@ def test_dockerfile_installs_locked_without_dev_and_copies_data() -> None:
 def test_dockerfile_serves_the_app_on_the_port_the_readme_declares() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    front_matter = readme.split("---\n")[1]
-    assert "sdk: docker" in front_matter
-    assert "app_port: 7860" in front_matter
+    assert "port 7860" in readme
     assert '"uvicorn", "stale_check.app:app", "--host", "0.0.0.0", "--port", "7860"' in dockerfile
 
 
 def test_readme_has_the_sections_the_plan_requires() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert readme.startswith("---\n")
     for required in (
         "POST /jobs/status",
         "not_accepting",
+        "https://elip.ssaarthakk.me",
         "Salesforce",
         "Chevron",
         "GoKwik",
