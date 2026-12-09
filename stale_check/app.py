@@ -1,4 +1,3 @@
-import json
 import sqlite3
 import threading
 import time
@@ -16,16 +15,13 @@ from fastapi.staticfiles import StaticFiles
 from stale_check import browser, check
 
 WEB_DIR = Path(__file__).parent.parent / "web"
-SEARCH_LIMIT = 50
 MAX_STATUS_JOBS = 50
 CHECKS_PER_WINDOW = 5
 WINDOW_SECONDS = 60.0
 DAILY_VISION_LIMIT = 500
-AGGREGATOR_BADGE = "Live (estimated)"
-JOB_COLUMNS = ("url", "source", "title", "company", "location", "posted_at", "elip_pick")
 NOT_ACCEPTING = {"closed": True, "open": False, "unknown": None}
 LATEST_CHECK = "LEFT JOIN checks ON checks.id = (SELECT MAX(id) FROM checks WHERE url = jobs.url)"
-WORD_MATCH = "(jobs.title LIKE ? OR jobs.company LIKE ? OR jobs.location LIKE ?)"
+DECIDING_STEPS = ("api", "page", "vision")
 
 
 @dataclass
@@ -83,18 +79,14 @@ def vision_allowed(db: sqlite3.Connection) -> bool:
     return bool(used < DAILY_VISION_LIMIT)
 
 
-def search_item(row: sqlite3.Row) -> dict[str, Any]:
-    verdict = None
-    if row["status"] is not None:
-        verdict = {
-            "status": row["status"],
-            "reason": row["reason"],
-            "confidence": row["confidence"],
-            "checked_at": row["checked_at"],
-            "screenshot_url": screenshot_url(row["screenshot"]),
-        }
-    item = {column: row[column] for column in JOB_COLUMNS}
-    return item | {"aggregator_badge": AGGREGATOR_BADGE, "verdict": verdict}
+def closed_pick(row: sqlite3.Row) -> dict[str, Any]:
+    return {
+        "company": row["company"],
+        "source": row["source"],
+        "status": row["status"],
+        "reason": row["reason"],
+        "screenshot_url": screenshot_url(row["screenshot"]),
+    }
 
 
 def not_checked(reason: str) -> dict[str, Any]:
@@ -131,29 +123,28 @@ def create_app(data_dir: Path, client: anthropic.Anthropic | None) -> FastAPI:
             "evidence_url": screenshot_url(result.screenshot),
         }
 
-    @app.get("/search")
-    def search(q: str = "") -> list[dict[str, Any]]:
-        words = q.split()
-        conditions = " AND ".join([WORD_MATCH] * len(words)) or "1"
-        params = [f"%{word}%" for word in words for _ in range(3)]
-        with open_db() as db:
-            rows = db.execute(
-                f"SELECT jobs.*, checks.status, checks.reason, checks.confidence,"
-                f" checks.checked_at, checks.screenshot FROM jobs {LATEST_CHECK}"
-                f" WHERE {conditions} ORDER BY jobs.elip_pick DESC, jobs.posted_at DESC LIMIT ?",
-                [*params, SEARCH_LIMIT],
-            ).fetchall()
-        return [search_item(row) for row in rows]
-
     @app.get("/stats")
     def stats() -> dict[str, Any]:
-        evaluation = json.loads((data_dir / "eval.json").read_text(encoding="utf-8"))
         with open_db() as db:
-            picks, picks_closed = db.execute(
-                f"SELECT COUNT(*), COALESCE(SUM(checks.status = 'closed'), 0)"
-                f" FROM jobs {LATEST_CHECK} WHERE jobs.elip_pick = 1"
-            ).fetchone()
-        return {**evaluation, "picks": picks, "picks_closed": picks_closed}
+            picks = db.execute(
+                f"SELECT jobs.company, jobs.source, jobs.label, checks.status, checks.step,"
+                f" checks.reason, checks.screenshot FROM jobs {LATEST_CHECK}"
+                f" WHERE jobs.elip_pick = 1 ORDER BY jobs.company"
+            ).fetchall()
+        closed = [pick for pick in picks if pick["label"] == "closed"]
+        opened = [pick for pick in picks if pick["label"] == "open"]
+        return {
+            "picks": len(picks),
+            "labelled_closed": len(closed),
+            "marked_closed": {
+                step: sum(pick["status"] == "closed" and pick["step"] == step for pick in closed)
+                for step in DECIDING_STEPS
+            },
+            "left_unknown": sum(pick["status"] == "unknown" for pick in closed),
+            "labelled_open": len(opened),
+            "open_marked_closed": sum(pick["status"] == "closed" for pick in opened),
+            "closed_picks": [closed_pick(pick) for pick in closed],
+        }
 
     @app.post("/check")
     def check_url(body: CheckRequest, request: Request) -> JSONResponse:

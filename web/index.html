@@ -29,6 +29,7 @@ body {
 main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
 h1 { font-size: 1.4rem; margin: 0 0 16px; }
 h2 { font-size: 1.1rem; margin: 32px 0 12px; }
+.banner.error { background: var(--red); }
 .banner {
   background: var(--text);
   color: #fff;
@@ -37,18 +38,8 @@ h2 { font-size: 1.1rem; margin: 32px 0 12px; }
   font-size: 1.1rem;
   font-weight: 600;
 }
-.banner.error { background: var(--red); }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
-.stat strong { display: block; font-size: 1.4rem; }
-.stat span { color: var(--muted); font-size: 0.85rem; }
 form { display: flex; gap: 8px; }
-input[type="search"], input[type="url"] {
+input[type="url"] {
   flex: 1;
   min-width: 0;
   padding: 10px 12px;
@@ -82,6 +73,10 @@ button:disabled { opacity: 0.6; cursor: progress; }
 }
 .row .body { flex: 1; min-width: 0; }
 .row .title { font-weight: 600; overflow-wrap: anywhere; }
+.note { color: var(--muted); margin: 8px 0 0; }
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+button.example { background: var(--grey-bg); color: var(--text); }
+.steps li.decided { font-weight: 600; }
 .row .meta, .row .reason { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .badge {
@@ -95,7 +90,6 @@ button:disabled { opacity: 0.6; cursor: progress; }
 }
 .badge.open { background: var(--green-bg); color: var(--green); }
 .badge.closed { background: var(--red-bg); color: var(--red); }
-.badge.tag { background: #fff3d6; color: #7a5200; }
 .thumb img {
   display: block;
   width: 120px;
@@ -118,7 +112,6 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .skeleton .line.short { width: 40%; }
 .skeleton .thumb-box { width: 120px; height: 80px; border-radius: 6px; background: var(--grey-bg); }
 .error-text { color: var(--red); font-weight: 600; margin-top: 10px; }
-.empty { color: var(--muted); margin-top: 10px; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton .line { animation: none; } }
 @media (max-width: 520px) {
@@ -130,44 +123,45 @@ button:disabled { opacity: 0.6; cursor: progress; }
 <body>
 <main>
   <h1>Stale job checker</h1>
-  <div id="banner" class="banner" role="status">Loading numbers...</div>
+  <div id="headline" class="banner" role="status">Loading numbers...</div>
+  <p class="note">Claude Haiku reads the screenshot only when the API and the page rules can't decide.</p>
 
-  <h2>Search jobs</h2>
-  <form id="search-form">
-    <input id="search-input" type="search" placeholder="react native, intern, Pune" aria-label="Search jobs">
-    <button type="submit">Search</button>
-  </form>
-  <div id="search-results" aria-live="polite"></div>
+  <h2>Closed jobs Elip showed as live</h2>
+  <div id="closed-picks" aria-live="polite"></div>
 
   <h2>Check any job URL</h2>
+  <div class="examples">
+    <span>Try one:</span>
+    <button class="example" type="button" data-url="https://unstop.com/internships/software-engineer-internship-visa-inc-1819764">Unstop job (API)</button>
+    <button class="example" type="button" data-url="https://www.instahyre.com/job-492197-university-hire-software-engineer-full-time-at-chevron-bangalore/">Instahyre job (page rules)</button>
+    <button class="example" type="button" data-url="https://careers.zerodha.com/">Zerodha careers (AI vision)</button>
+  </div>
   <form id="check-form">
     <input id="check-input" type="url" placeholder="https://www.linkedin.com/jobs/view/..." aria-label="Job URL" required>
     <button id="check-button" type="submit">Check</button>
   </form>
   <div id="check-result" aria-live="polite"></div>
-
-  <h2>How well it works</h2>
-  <div id="stats" class="stats"></div>
 </main>
 <script>
-const SEARCH_DELAY_MS = 250;
 const SKELETON_ROWS = 3;
-const MS_PER_HOUR = 3600000;
+const STEP_NAMES = { api: "1. Job board API", page: "2. Page rules", vision: "3. AI vision (Claude Haiku)" };
+const STEP_PHRASES = { api: "by the job board's API", page: "by reading the page", vision: "by AI vision" };
+const SOURCE_NAMES = {
+  linkedin: "LinkedIn",
+  instahyre: "Instahyre",
+  unstop: "Unstop",
+  internshala: "Internshala",
+  foundit: "foundit",
+  other: "company site",
+};
+const SHORT_REASONS = { "rate limited (429)": "rate limit" };
+const STATUS_LABELS = { open: "Open", closed: "Closed", unknown: "Unknown" };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
-}
-
-function percent(value, digits) {
-  return (value * 100).toFixed(digits) + "%";
-}
-
-function hoursAgo(isoTime) {
-  const hours = Math.floor((Date.now() - Date.parse(isoTime)) / MS_PER_HOUR);
-  return hours < 1 ? "checked less than 1h ago" : "checked " + hours + "h ago";
 }
 
 async function getJson(url, options) {
@@ -193,12 +187,9 @@ function errorText(error) {
   return el("div", "error-text", error.message);
 }
 
-function verdictBadge(verdict) {
-  if (!verdict) return el("span", "badge", "Not checked");
-  const label = verdict.status === "unknown"
-    ? "Unknown, " + hoursAgo(verdict.checked_at)
-    : verdict.status === "open" ? "Open" : "Closed";
-  return el("span", "badge " + verdict.status, label);
+function verdictBadge(status) {
+  if (!status) return el("span", "badge", "Not checked");
+  return el("span", "badge " + status, STATUS_LABELS[status]);
 }
 
 function thumbnail(screenshotUrl) {
@@ -214,46 +205,66 @@ function thumbnail(screenshotUrl) {
   return link;
 }
 
-function jobRow(job) {
+function headline(stats) {
+  const decided = Object.entries(stats.marked_closed)
+    .filter(([, count]) => count > 0)
+    .map(([step, count]) => count + " " + STEP_PHRASES[step]);
+  const markedClosed = Object.values(stats.marked_closed).reduce((sum, count) => sum + count, 0);
+  const sentences = [
+    "Elip showed " + stats.labelled_closed + " closed jobs as live.",
+    "This checker marked " + markedClosed + " of them closed" + (decided.length ? ": " + decided.join(", ") : "") + ".",
+  ];
+  if (stats.left_unknown) {
+    const why = stats.closed_picks
+      .filter((pick) => pick.status === "unknown")
+      .map((pick) => SOURCE_NAMES[pick.source] + " " + (SHORT_REASONS[pick.reason] || pick.reason));
+    sentences.push(stats.left_unknown + " stayed unknown (" + why.join(", ") + ").");
+  }
+  sentences.push("It marked " + (stats.open_marked_closed || "none") + " of the " + stats.labelled_open + " open picks closed.");
+  return sentences.join(" ");
+}
+
+function pickRow(pick) {
   const row = el("div", "row");
   const body = el("div", "body");
-  const titleLink = el("a", "title", job.title);
-  titleLink.href = job.url;
-  titleLink.target = "_blank";
-  titleLink.rel = "noopener";
-  const meta = [job.company, job.location, job.source].filter(Boolean).join(" · ");
   const badges = el("div", "badges");
-  badges.append(el("span", "badge", job.aggregator_badge), verdictBadge(job.verdict));
-  if (job.elip_pick) badges.append(el("span", "badge tag", "Elip showed this as live"));
-  body.append(titleLink, el("div", "meta", meta), badges);
-  if (job.verdict) body.append(el("div", "reason", job.verdict.reason));
+  badges.append(verdictBadge(pick.status));
+  body.append(el("div", "title", pick.company), el("div", "meta", SOURCE_NAMES[pick.source]), badges);
+  if (pick.reason) body.append(el("div", "reason", pick.reason));
   row.append(body);
-  if (job.verdict && job.verdict.screenshot_url) row.append(thumbnail(job.verdict.screenshot_url));
+  if (pick.screenshot_url) row.append(thumbnail(pick.screenshot_url));
   return row;
 }
 
-async function search(query) {
-  const results = document.getElementById("search-results");
-  results.replaceChildren(skeletonRows());
+async function loadStats() {
+  const banner = document.getElementById("headline");
+  const list = document.getElementById("closed-picks");
+  list.replaceChildren(skeletonRows());
   try {
-    const jobs = await getJson("/search?q=" + encodeURIComponent(query));
-    if (query !== document.getElementById("search-input").value) return;
-    results.replaceChildren(...(jobs.length ? jobs.map(jobRow) : [el("div", "empty", "No jobs found.")]));
+    const stats = await getJson("/stats");
+    banner.textContent = headline(stats);
+    list.replaceChildren(...stats.closed_picks.map(pickRow));
   } catch (error) {
-    results.replaceChildren(errorText(error));
+    banner.textContent = error.message;
+    banner.classList.add("error");
+    list.replaceChildren();
   }
+}
+
+function stepLine(step, result) {
+  const decided = step.step === result.step && step.outcome !== "skipped" && step.outcome !== "undecided";
+  const text = STEP_NAMES[step.step] + ": " + step.outcome + ", " + step.detail + ", " + step.ms + " ms";
+  return el("li", decided ? "decided" : "", decided ? text + " (decided)" : text);
 }
 
 function checkCard(result) {
   const card = el("div", "row");
   const body = el("div", "body");
   const badges = el("div", "badges");
-  badges.append(verdictBadge({ status: result.status, checked_at: result.checked_at }));
+  badges.append(verdictBadge(result.status));
   body.append(badges, el("div", "reason", result.reason + " (confidence " + result.confidence + ")"));
   const steps = el("ul", "steps");
-  for (const step of result.steps) {
-    steps.append(el("li", "", step.step + ": " + step.outcome + ", " + step.detail + ", " + step.ms + " ms"));
-  }
+  steps.append(...result.steps.map((step) => stepLine(step, result)));
   body.append(steps);
   card.append(body);
   if (result.screenshot) card.append(thumbnail("/" + result.screenshot));
@@ -279,48 +290,18 @@ async function checkUrl(url) {
   }
 }
 
-function statTile(value, label) {
-  const tile = el("div", "stat");
-  tile.append(el("strong", "", value), el("span", "", label));
-  return tile;
-}
-
-async function loadStats() {
-  const banner = document.getElementById("banner");
-  const panel = document.getElementById("stats");
-  try {
-    const stats = await getJson("/stats");
-    banner.textContent = "Of " + stats.labelled + " jobs, " + percent(stats.stale_share, 0)
-      + " were closed at the source. Elip showed all 5 of Sarthak's closed picks as live.";
-    panel.replaceChildren(
-      statTile(percent(stats.stale_share, 1), "stale share"),
-      statTile(percent(stats.false_closed_rate, 1), "false-closed rate"),
-      statTile(Math.round(stats.mean_check_ms) + " ms", "mean check time"),
-      statTile("$" + stats.cost_per_1000_checks_usd.toFixed(2), "cost per 1000 checks"),
-    );
-  } catch (error) {
-    banner.textContent = error.message;
-    banner.classList.add("error");
-  }
-}
-
-let searchTimer;
-document.getElementById("search-input").addEventListener("input", (event) => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => search(event.target.value), SEARCH_DELAY_MS);
-});
-document.getElementById("search-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  clearTimeout(searchTimer);
-  search(document.getElementById("search-input").value);
-});
 document.getElementById("check-form").addEventListener("submit", (event) => {
   event.preventDefault();
   checkUrl(document.getElementById("check-input").value.trim());
 });
+for (const example of document.querySelectorAll("button.example")) {
+  example.addEventListener("click", () => {
+    document.getElementById("check-input").value = example.dataset.url;
+    checkUrl(example.dataset.url);
+  });
+}
 
 loadStats();
-search("");
 </script>
 </body>
 </html>

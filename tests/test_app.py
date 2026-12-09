@@ -1,4 +1,3 @@
-import json
 import sqlite3
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -99,118 +98,93 @@ def add_job(
     db.commit()
 
 
-def test_search_requires_every_word_in_title_company_or_location(
+def add_pick(
+    db: sqlite3.Connection,
+    url: str,
+    label: str,
+    status: str | None,
+    step: str = "page",
+    company: str = "Acme",
+) -> None:
+    add_job(db, url, "Dev", company=company, elip_pick=1)
+    db.execute("UPDATE jobs SET label = ? WHERE url = ?", (label, url))
+    db.commit()
+    if status:
+        check.save(db, make_result(url, "open", checked_at="2026-12-01T00:00:00Z"))
+        check.save(db, make_result(url, status, step=step))
+
+
+def test_stats_counts_picks_by_label_and_latest_check(
     api: TestClient, db: sqlite3.Connection
 ) -> None:
-    add_job(db, "https://example.com/1", "React Native Developer")
-    add_job(db, "https://example.com/2", "React Developer", company="Native Labs")
-    add_job(db, "https://example.com/3", "React Developer", company="Other")
-    add_job(db, "https://example.com/4", "Python Developer", location="Native Town")
-
-    urls = [job["url"] for job in api.get("/search", params={"q": "react native"}).json()]
-
-    assert sorted(urls) == ["https://example.com/1", "https://example.com/2"]
-
-
-def test_search_is_case_insensitive(api: TestClient, db: sqlite3.Connection) -> None:
-    add_job(db, "https://example.com/1", "React Native Developer")
-
-    urls = [job["url"] for job in api.get("/search", params={"q": "REACT native"}).json()]
-
-    assert urls == ["https://example.com/1"]
-
-
-def test_empty_search_lists_elip_picks_first_then_newest(
-    api: TestClient, db: sqlite3.Connection
-) -> None:
-    add_job(db, "https://example.com/old", "Old", posted_at="2026-11-01T00:00:00Z")
-    add_job(db, "https://example.com/new", "New", posted_at="2026-12-05T00:00:00Z")
-    add_job(db, "https://example.com/pick", "Pick", elip_pick=1)
-
-    urls = [job["url"] for job in api.get("/search", params={"q": ""}).json()]
-
-    assert urls == [
-        "https://example.com/pick",
-        "https://example.com/new",
-        "https://example.com/old",
-    ]
-
-
-def test_search_returns_at_most_50_jobs(api: TestClient, db: sqlite3.Connection) -> None:
-    for number in range(60):
-        add_job(db, f"https://example.com/{number}", "Dev")
-
-    assert len(api.get("/search").json()) == 50
-
-
-def test_search_item_carries_badge_and_latest_verdict(
-    api: TestClient, db: sqlite3.Connection
-) -> None:
-    url = "https://example.com/1"
-    add_job(db, url, "Dev", company="Acme", location="Pune", elip_pick=1)
-    check.save(db, make_result(url, "open", checked_at="2026-12-01T00:00:00Z"))
-    check.save(db, make_result(url, "closed", checked_at="2026-12-08T10:00:00Z"))
-
-    [job] = api.get("/search").json()
-
-    assert job == {
-        "url": url,
-        "source": "other",
-        "title": "Dev",
-        "company": "Acme",
-        "location": "Pune",
-        "posted_at": None,
-        "elip_pick": 1,
-        "aggregator_badge": "Live (estimated)",
-        "verdict": {
-            "status": "closed",
-            "reason": "reason for closed",
-            "confidence": 0.9,
-            "checked_at": "2026-12-08T10:00:00Z",
-            "screenshot_url": "/shots/ab12cd34ef56ab78.jpg",
-        },
-    }
-
-
-def test_search_item_without_a_check_has_no_verdict(
-    api: TestClient, db: sqlite3.Connection
-) -> None:
-    add_job(db, "https://example.com/1", "Dev")
-
-    [job] = api.get("/search").json()
-
-    assert job["verdict"] is None
-
-
-def test_search_verdict_without_screenshot_has_no_screenshot_url(
-    api: TestClient, db: sqlite3.Connection
-) -> None:
-    url = "https://example.com/1"
-    add_job(db, url, "Dev")
-    check.save(db, make_result(url, "unknown", screenshot=None))
-
-    [job] = api.get("/search").json()
-
-    assert job["verdict"]["screenshot_url"] is None
-
-
-def test_stats_merges_eval_numbers_with_pick_counts(
-    api: TestClient, db: sqlite3.Connection, data_dir: Path
-) -> None:
-    (data_dir / "eval.json").write_text(json.dumps({"labelled": 80, "stale_share": 0.1}))
-    for number, status in enumerate(["closed", "closed", "open"]):
-        url = f"https://example.com/pick{number}"
-        add_job(db, url, "Pick", elip_pick=1)
-        check.save(db, make_result(url, status))
+    add_pick(db, "https://unstop.com/jobs/a-1", "closed", "closed", step="api")
+    add_pick(db, "https://example.com/p1", "closed", "closed", step="page")
+    add_pick(db, "https://example.com/p2", "closed", "closed", step="page")
+    add_pick(db, "https://example.com/p3", "closed", "closed", step="page")
+    add_pick(db, "https://example.com/v1", "closed", "closed", step="vision")
+    add_pick(db, "https://example.com/u1", "closed", "unknown")
+    add_pick(db, "https://example.com/o1", "closed", "open")
+    add_pick(db, "https://example.com/never", "closed", None)
+    add_pick(db, "https://example.com/open1", "open", "open")
+    add_pick(db, "https://example.com/open2", "open", "closed")
+    add_pick(db, "https://example.com/open3", "open", "unknown")
     add_job(db, "https://example.com/seeded", "Seeded")
     check.save(db, make_result("https://example.com/seeded", "closed"))
 
-    assert api.get("/stats").json() == {
-        "labelled": 80,
-        "stale_share": 0.1,
-        "picks": 3,
-        "picks_closed": 2,
+    body = api.get("/stats").json()
+
+    assert {key: value for key, value in body.items() if key != "closed_picks"} == {
+        "picks": 11,
+        "labelled_closed": 8,
+        "marked_closed": {"api": 1, "page": 3, "vision": 1},
+        "left_unknown": 1,
+        "labelled_open": 3,
+        "open_marked_closed": 1,
     }
+
+
+def test_stats_works_without_eval_json(api: TestClient, data_dir: Path) -> None:
+    assert not (data_dir / "eval.json").exists()
+
+    response = api.get("/stats")
+
+    assert response.status_code == 200
+    assert response.json()["picks"] == 0
+
+
+def test_stats_lists_only_the_labelled_closed_picks_with_their_latest_verdict(
+    api: TestClient, db: sqlite3.Connection
+) -> None:
+    add_pick(db, "https://www.linkedin.com/jobs/view/123", "closed", "unknown", company="Weskill")
+    add_pick(db, "https://example.com/open1", "open", "closed", company="OpenCo")
+    db.execute("UPDATE checks SET screenshot = NULL")
+    db.commit()
+    add_pick(db, "https://example.com/c1", "closed", "closed", company="Chevron")
+    add_pick(db, "https://example.com/never", "closed", None, company="Never")
+
+    assert api.get("/stats").json()["closed_picks"] == [
+        {
+            "company": "Chevron",
+            "source": "other",
+            "status": "closed",
+            "reason": "reason for closed",
+            "screenshot_url": "/shots/ab12cd34ef56ab78.jpg",
+        },
+        {
+            "company": "Never",
+            "source": "other",
+            "status": None,
+            "reason": None,
+            "screenshot_url": None,
+        },
+        {
+            "company": "Weskill",
+            "source": "linkedin",
+            "status": "unknown",
+            "reason": "reason for unknown",
+            "screenshot_url": None,
+        },
+    ]
 
 
 def test_shots_are_served(api: TestClient, data_dir: Path) -> None:
@@ -429,4 +403,44 @@ def test_root_serves_the_demo_page(api: TestClient) -> None:
 
 
 def test_api_routes_still_win_over_the_demo_page(api: TestClient) -> None:
-    assert api.get("/search").status_code == 200
+    response = api.get("/stats")
+
+    assert response.headers["content-type"] == "application/json"
+
+
+def test_search_route_is_gone(api: TestClient) -> None:
+    assert api.get("/search", params={"q": "intern"}).status_code == 404
+
+
+def test_demo_page_has_no_search_box_job_list_or_stats_panel(api: TestClient) -> None:
+    page = api.get("/").text
+
+    assert 'type="search"' not in page
+    assert "/search" not in page
+    assert "stale_share" not in page
+    assert "Live (estimated)" not in page
+
+
+def test_demo_page_names_the_steps_plainly(api: TestClient) -> None:
+    page = api.get("/").text
+
+    for name in ("1. Job board API", "2. Page rules", "3. AI vision (Claude Haiku)"):
+        assert name in page
+
+
+def test_demo_page_offers_three_example_urls(api: TestClient) -> None:
+    page = api.get("/").text
+
+    assert "Try one" in page
+    assert "https://unstop.com/internships/software-engineer-internship-visa-inc-1819764" in page
+    assert "https://www.instahyre.com/job-492197-" in page
+    assert "https://careers.zerodha.com/" in page
+    assert page.count('class="example"') == 3
+
+
+def test_demo_page_builds_the_headline_from_stats(api: TestClient) -> None:
+    page = api.get("/").text
+
+    assert 'getJson("/stats")' in page
+    assert "Elip showed 9" not in page
+    assert "of the 11 open picks" not in page
