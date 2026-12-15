@@ -6,7 +6,7 @@ dependencies = [
     "anthropic==2.17.0",
     "fastapi==0.165.2",
     "httpx==0.29.0",
-    "playwright==1.65.3",
+    "playwright==1.66.0",
     "uvicorn==0.55.0",
 ]
 
